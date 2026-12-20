@@ -1,0 +1,4 @@
+# Offline JWT-signing fixture in the original voice tests, not a provider credential.
+3393fc2385e6db81adccd0e1f8d9d584341253c1:backend/tests/test_voice.py:generic-api-key:21
+# Historical offline LiveKit webhook-signing fixture; replaced before the phone feature was merged.
+1bfa80d31d07c60362959cc48a58f48d908f96f6:backend/tests/test_phone_calls.py:generic-api-key:134

@@ -1,0 +1,42 @@
+source_commit: 70d537963403f12c5c34949ba4b6a2b236fbb8b4
+cwd: frontend
+command: npm run build
+exit_status: 0
+
+
+> frontend@0.1.0 build
+> next build
+
+▲ Next.js 16.4.5 (Turbopack)
+✓ Running next.config.ts took 154ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.7s
+  Running TypeScript ...
+  Finished TypeScript in 6.3s ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/12) ...
+  Generating static pages using 11 workers (3/12)
+  Generating static pages using 11 workers (6/12)
+  Generating static pages using 11 workers (9/12)
+✓ Generating static pages using 11 workers (12/12) in 441ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /admin
+├ ƒ /api/[...path]
+├ ○ /booking
+├ ○ /client
+├ ○ /diagnostics
+├ ○ /overview
+├ ○ /staff
+├ ○ /team
+└ ○ /workbench
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand

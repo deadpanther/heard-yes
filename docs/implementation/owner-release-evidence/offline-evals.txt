@@ -1,0 +1,7 @@
+source_commit: 70d537963403f12c5c34949ba4b6a2b236fbb8b4
+cwd: backend
+command: uv run --locked pytest -q evals
+exit_status: 0
+
+.....                                                                    [100%]
+5 passed in 0.04s

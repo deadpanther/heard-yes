@@ -1,0 +1,207 @@
+{
+  "report": "pilot-rehearsal",
+  "version": 1,
+  "result": "pass",
+  "synthetic_only": true,
+  "scope": "Synthetic rehearsal evidence only: disposable fictional data, scripted model ports and a sandbox connector. It is not strong patient authentication and not a real-patient launch gate.",
+  "started_at": "2026-11-14T00:53:38+00:00",
+  "model": {
+    "provider": "pilot-scripted",
+    "calls": {
+      "triage": 2,
+      "scheduling": 5
+    }
+  },
+  "not_validated": [
+    "strong patient authentication (name and date of birth is a synthetic check only)",
+    "live model providers and real model behavior (all model calls are scripted)",
+    "vendor EHR or FHIR adapters (the seeded SQLite mock EHR is used)",
+    "real message delivery, SMS/email/phone providers or delivery callbacks (sandbox.message only)",
+    "voice, speech and telephony paths",
+    "Postgres application storage and container deployment",
+    "same-business active-active runtimes (unsupported) and crash recovery of a held runtime claim",
+    "a staffed pilot with real patients, operator training and live-provider evidence"
+  ],
+  "portability_limits": [
+    "SQLite only; Postgres stores need the coordinator-owned Postgres checks.",
+    "The FastAPI lifespan is not entered; runtimes are composed from the same services so models stay scripted.",
+    "The reminder due time is reached by moving the workflow clock forward, not by waiting in real time.",
+    "Booking times depend on the seeded schedule relative to the current clock in CLINIC_TIMEZONE=UTC."
+  ],
+  "run_id": "672a1e7fd114",
+  "gates": [
+    {
+      "name": "disposable_synthetic_setup",
+      "status": "passed",
+      "evidence": {
+        "storage": "sqlite (new file in a disposable directory)",
+        "seed_rows": {
+          "doctors": 9,
+          "patients": 15,
+          "appointments": 814,
+          "sessions": 0,
+          "escalation_tickets": 0,
+          "runtime_owner": 0
+        },
+        "credential_settings_checked": 30,
+        "staff_identities": {
+          "operator": "operator",
+          "auditor": "auditor",
+          "revoked": "operator",
+          "other_clinic": "operator"
+        },
+        "revoked_identities": 1
+      }
+    },
+    {
+      "name": "booking_read_back_before_commit",
+      "status": "passed",
+      "evidence": {
+        "read_back_in_reply": true,
+        "patient_verified": true,
+        "slot_holds": 1,
+        "ledger_entries": 0,
+        "patient_appointments_before_yes": 43
+      }
+    },
+    {
+      "name": "single_active_runtime",
+      "status": "passed",
+      "evidence": {
+        "active_claim_held": true,
+        "second_claim_refused": true
+      }
+    },
+    {
+      "name": "booking_confirmed_after_restart",
+      "status": "passed",
+      "evidence": {
+        "previous_runtime_released_claim": true,
+        "session_restored_from_store": true,
+        "ledger": {
+          "kind": "book",
+          "verified": true,
+          "appointment_id": "APT-00815"
+        },
+        "ehr_read_back": {
+          "status": "booked",
+          "practitioner_id": "DOC-002",
+          "matches_ledger": true
+        },
+        "patient_appointments_after_yes": 44
+      }
+    },
+    {
+      "name": "reminder_approval_bound_to_appointment",
+      "status": "passed",
+      "evidence": {
+        "task_id": "TSK-b3d255db09be4d3080b54d79f8d0533b",
+        "job_id": "JOB-0311d926823d46869bd98bad0fc04895",
+        "connector": "sandbox.message",
+        "consent_recorded": true,
+        "approval": {
+          "actor": "pilot-operator",
+          "role": "operator",
+          "exact_revision": true
+        },
+        "job_bound_to_appointment": "APT-00815",
+        "dispatched_before_due": false,
+        "refused": {
+          "auditor_approval": 403,
+          "other_clinic_schedule": 404,
+          "manual_send_of_scheduled_job": 409,
+          "other_patient_binding": 422
+        }
+      }
+    },
+    {
+      "name": "escalation_ticket_created",
+      "status": "passed",
+      "evidence": {
+        "ticket": "ESC-0001",
+        "status": "open",
+        "model_calls_for_turn": 0,
+        "linked_to_verified_patient": true
+      }
+    },
+    {
+      "name": "session_and_task_state_survive_restart",
+      "status": "passed",
+      "evidence": {
+        "transcript_turns": 7,
+        "ledger_entries": 1,
+        "ticket_kept": true,
+        "task_status": "approved",
+        "job_status": "scheduled",
+        "caller_visible_staff_tasks": 0
+      }
+    },
+    {
+      "name": "reminder_delivered_once_after_restart",
+      "status": "passed",
+      "evidence": {
+        "jobs_run": 1,
+        "jobs_run_on_repeat": 0,
+        "job_status": "completed",
+        "task_status": "completed",
+        "receipt": {
+          "provider": "sandbox",
+          "status": "sandboxed"
+        },
+        "execution_events": {
+          "started": 1,
+          "completed": 1
+        },
+        "external_delivery": false
+      }
+    },
+    {
+      "name": "unauthorized_queue_actions_refused",
+      "status": "passed",
+      "evidence": {
+        "refused": {
+          "no_credentials": 401,
+          "revoked": 401,
+          "auditor": 403,
+          "other_clinic": 404
+        },
+        "ticket_unchanged": true
+      }
+    },
+    {
+      "name": "staff_acknowledgement_audited",
+      "status": "passed",
+      "evidence": {
+        "acknowledged_by": "pilot-operator",
+        "audit_events": [
+          {
+            "actor": "pilot-operator",
+            "action": "read",
+            "ticket": null
+          },
+          {
+            "actor": "pilot-operator",
+            "action": "acknowledged",
+            "ticket": "ESC-0001"
+          }
+        ]
+      }
+    },
+    {
+      "name": "report_redaction",
+      "evidence": {
+        "values_checked": 19,
+        "log_records_scanned": 35,
+        "report_matches": 0,
+        "log_matches": 0
+      },
+      "status": "passed"
+    }
+  ],
+  "launcher": {
+    "dedicated_process": true,
+    "inherited_environment": false,
+    "work_directory_removed": true,
+    "exit_status": 0
+  }
+}

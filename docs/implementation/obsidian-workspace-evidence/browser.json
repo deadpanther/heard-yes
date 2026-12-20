@@ -1,0 +1,217 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "getting-started-desktop",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "contentWidth": 1196,
+      "contentScrollWidth": 1196,
+      "passed": true
+    },
+    {
+      "name": "getting-started-mobile",
+      "viewport": 390,
+      "documentWidth": 390,
+      "contentWidth": 390,
+      "contentScrollWidth": 390,
+      "passed": true
+    },
+    {
+      "name": "drawer-focus-escape-and-resize",
+      "passed": true
+    },
+    {
+      "name": "admin-business-mobile",
+      "viewport": 390,
+      "documentWidth": 390,
+      "contentWidth": 390,
+      "contentScrollWidth": 390,
+      "passed": true
+    },
+    {
+      "name": "active-route-and-dirty-draft-guards",
+      "passed": true
+    },
+    {
+      "name": "admin-review-mobile",
+      "viewport": 390,
+      "documentWidth": 390,
+      "contentWidth": 390,
+      "contentScrollWidth": 390,
+      "passed": true
+    },
+    {
+      "name": "caller-mobile",
+      "viewport": 390,
+      "documentWidth": 390,
+      "contentWidth": null,
+      "contentScrollWidth": null,
+      "passed": true
+    },
+    {
+      "name": "synthetic-preview-save-caller-and-back-signout",
+      "passed": true
+    },
+    {
+      "name": "booking-veto-and-confirmed-leave",
+      "passed": true
+    },
+    {
+      "name": "overview-desktop",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "contentWidth": 1196,
+      "contentScrollWidth": 1196,
+      "passed": true
+    },
+    {
+      "name": "overview-mobile",
+      "viewport": 390,
+      "documentWidth": 390,
+      "contentWidth": 390,
+      "contentScrollWidth": 390,
+      "passed": true
+    },
+    {
+      "name": "callbacks-mobile",
+      "viewport": 390,
+      "documentWidth": 390,
+      "contentWidth": 390,
+      "contentScrollWidth": 390,
+      "passed": true
+    },
+    {
+      "name": "overview-callback-navigation-clears-credentials",
+      "passed": true
+    },
+    {
+      "name": "team-320",
+      "viewport": 320,
+      "documentWidth": 320,
+      "contentWidth": 320,
+      "contentScrollWidth": 320,
+      "passed": true
+    },
+    {
+      "name": "team-768",
+      "viewport": 768,
+      "documentWidth": 768,
+      "contentWidth": 768,
+      "contentScrollWidth": 768,
+      "passed": true
+    },
+    {
+      "name": "team-960",
+      "viewport": 960,
+      "documentWidth": 960,
+      "contentWidth": 716,
+      "contentScrollWidth": 716,
+      "passed": true
+    },
+    {
+      "name": "team-1280",
+      "viewport": 1280,
+      "documentWidth": 1280,
+      "contentWidth": 1036,
+      "contentScrollWidth": 1036,
+      "passed": true
+    },
+    {
+      "name": "booking-320",
+      "viewport": 320,
+      "documentWidth": 320,
+      "contentWidth": 320,
+      "contentScrollWidth": 320,
+      "passed": true
+    },
+    {
+      "name": "booking-768",
+      "viewport": 768,
+      "documentWidth": 768,
+      "contentWidth": 768,
+      "contentScrollWidth": 768,
+      "passed": true
+    },
+    {
+      "name": "booking-960",
+      "viewport": 960,
+      "documentWidth": 960,
+      "contentWidth": 716,
+      "contentScrollWidth": 716,
+      "passed": true
+    },
+    {
+      "name": "booking-1280",
+      "viewport": 1280,
+      "documentWidth": 1280,
+      "contentWidth": 1036,
+      "contentScrollWidth": 1036,
+      "passed": true
+    },
+    {
+      "name": "diagnostics-320",
+      "viewport": 320,
+      "documentWidth": 320,
+      "contentWidth": 320,
+      "contentScrollWidth": 320,
+      "passed": true
+    },
+    {
+      "name": "diagnostics-768",
+      "viewport": 768,
+      "documentWidth": 768,
+      "contentWidth": 768,
+      "contentScrollWidth": 768,
+      "passed": true
+    },
+    {
+      "name": "diagnostics-960",
+      "viewport": 960,
+      "documentWidth": 960,
+      "contentWidth": 716,
+      "contentScrollWidth": 716,
+      "passed": true
+    },
+    {
+      "name": "diagnostics-1280",
+      "viewport": 1280,
+      "documentWidth": 1280,
+      "contentWidth": 1036,
+      "contentScrollWidth": 1036,
+      "passed": true
+    },
+    {
+      "name": "workbench-320",
+      "viewport": 320,
+      "documentWidth": 320,
+      "contentWidth": 320,
+      "contentScrollWidth": 320,
+      "passed": true
+    },
+    {
+      "name": "workbench-768",
+      "viewport": 768,
+      "documentWidth": 768,
+      "contentWidth": 768,
+      "contentScrollWidth": 768,
+      "passed": true
+    },
+    {
+      "name": "workbench-960",
+      "viewport": 960,
+      "documentWidth": 960,
+      "contentWidth": 716,
+      "contentScrollWidth": 716,
+      "passed": true
+    },
+    {
+      "name": "workbench-1280",
+      "viewport": 1280,
+      "documentWidth": 1280,
+      "contentWidth": 1036,
+      "contentScrollWidth": 1036,
+      "passed": true
+    }
+  ]
+}

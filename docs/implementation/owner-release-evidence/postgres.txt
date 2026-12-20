@@ -1,0 +1,7 @@
+source_commit: 70d537963403f12c5c34949ba4b6a2b236fbb8b4
+cwd: .
+command: uv run --locked --project backend python scripts/check_postgres.py --contracts-only
+exit_status: 0
+
+.........................                                                [100%]
+25 passed in 40.66s

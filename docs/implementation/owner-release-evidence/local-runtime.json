@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-11-14T00:57:00.793315+00:00",
+  "application_source_commit": "70d537963403f12c5c34949ba4b6a2b236fbb8b4",
+  "services": [
+    {
+      "service": "backend",
+      "url": "http://127.0.0.1:8002/ready",
+      "status": 200,
+      "demo_mode": true
+    },
+    {
+      "service": "frontend",
+      "url": "http://127.0.0.1:3000/overview",
+      "status": 200
+    },
+    {
+      "service": "voice",
+      "url": "http://127.0.0.1:7880/",
+      "status": 200
+    }
+  ],
+  "owned_preview_access_files_absent": true
+}

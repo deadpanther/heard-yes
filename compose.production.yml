@@ -1,0 +1,77 @@
+# Standalone deployment; do not merge with the development compose file.
+name: voice-agent-production
+services:
+  gateway:
+    image: caddy:2-alpine@sha256:78bd35025c7ba85961dd149ae670315129954e77abe2383ac47c89106b35ade9
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?Set APP_DOMAIN to your HTTPS hostname}
+      APP_USERNAME: ${APP_USERNAME:?Set APP_USERNAME}
+      APP_PASSWORD_HASH: ${APP_PASSWORD_HASH:?Generate a bcrypt password hash}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      frontend:
+        condition: service_healthy
+    networks: [edge]
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    logging: &logging
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+  backend:
+    build: ./backend
+    env_file: ${BACKEND_ENV_FILE:-./backend/.env}
+    environment:
+      DEPLOYMENT_MODE: production
+      DEBUG: "false"
+      DATABASE_PATH: /app/data/ehr.db
+      CLINIC_TIMEZONE: ${CLINIC_TIMEZONE:?Set CLINIC_TIMEZONE}
+      WEB_CONCURRENCY: "1"
+      # Backend has no public port. Only the frontend is on this private service network.
+      FORWARDED_ALLOW_IPS: "*"
+    volumes:
+      - production-data:/app/data
+    networks: [services]
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    init: true
+    stop_grace_period: 45s
+    logging: *logging
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        LIVEKIT_PUBLIC_URL: ${LIVEKIT_PUBLIC_URL:-wss://voice.example.invalid}
+    environment:
+      BACKEND_URL: http://backend:8000
+      TRUST_PROXY_HEADERS: "true"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks: [edge, services]
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp, "/app/.next/cache:uid=1000,gid=1000,mode=0755"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    init: true
+    logging: *logging
+
+networks:
+  edge:
+  services:
+volumes:
+  production-data:
+  caddy-data:
+  caddy-config:

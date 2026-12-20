@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "page": "overview",
+      "viewport": 390,
+      "content": 390,
+      "passed": true
+    },
+    {
+      "page": "team",
+      "viewport": 390,
+      "content": 390,
+      "passed": true
+    },
+    {
+      "page": "booking",
+      "viewport": 390,
+      "content": 390,
+      "passed": true
+    },
+    {
+      "page": "diagnostics",
+      "viewport": 390,
+      "content": 390,
+      "passed": true
+    },
+    {
+      "page": "setup-preview",
+      "viewport": 390,
+      "content": 390,
+      "passed": true
+    }
+  ]
+}

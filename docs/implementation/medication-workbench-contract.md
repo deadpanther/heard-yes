@@ -1,0 +1,14 @@
+# Medication reconciliation contract
+
+This increment starts Phase D with a staff medication reconciliation. It records review of source records and patient reports. It does not select treatment, generate a prescription, sign an order, write the chart, or send anything to a pharmacy.
+
+- `POST /staff/workflows/{id}/medication-snapshot`, with the current revision, captures a medication/allergy snapshot for a medication-review task bound to one patient. Only nurses and clinicians can use it. The server stores immutable evidence scoped to clinic, patient, and task; the response identifies its sources and unavailable components.
+- `GET` on that path with `revision` returns the saved reconciliation and its exact captured evidence, including for completed tasks. This read does not contact the EHR. Only nurses and clinicians can read it, and access is audited. The UI shows these saved reports beside the sources before enabling approval or completion.
+- `MedicationReviewPayload.reconciliation` holds the snapshot ID, one review per medication source, separate patient-reported additions, an allergy-review attestation, and a note. Dispositions describe the patient's report, never an EHR discontinuation. Generic editing uses the existing workflow revision API, and every edit removes approval.
+- A clinician may approve only when every source is reviewed, no item needs clarification, medication/allergy coverage is available, and the source fingerprint still matches a fresh read. The same check runs at completion. A rejected gate leaves the task unchanged. Source checks perform no network I/O while holding a database write transaction.
+- Review authority remains in `WorkflowService`, including calls through generic decision/execute routes. A missing reader, forged/cross-task snapshot, unavailable source, or changed source fails closed. A fresh source read is a point-in-time check; it cannot lock the remote EHR against later changes.
+- `MEDICATION_WORKBENCH_ENABLED` defaults to false. The platform catalog exposes the flag for the staff UI. Existing medication requests and free-text review remain available. This feature does not establish eRx enrollment or clinical certification.
+
+Evidence storage uses the existing private application database and backup lifecycle. The source capture is audited. The UI keeps credentials in memory, labels unsaved edits, and shows unknown coverage explicitly.
+
+Medication snapshots reject SQL updates. Repeated captures with identical evidence for the same task reuse the stored snapshot. Source reads request only medications and allergies. Entered-in-error records and prohibiting orders remain visible but require no patient-use assertion. An unresolved medication reference without display text blocks approval. Retention and deletion remain operator policy; no automatic cleanup is implemented.

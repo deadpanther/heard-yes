@@ -1,0 +1,29 @@
+application_source_commit: 70d537963403f12c5c34949ba4b6a2b236fbb8b4
+validation_tooling_commit: f6a35d6d9a4b2b7c3553178eb5d64b77fec0b325
+
+release files
+command: python3 scripts/check_release.py
+exit_status: 0
+Release file checks passed (510 files). Run Gitleaks separately for secrets.
+
+committed branch history
+command: gitleaks git --redact=100 --no-banner --log-opts=origin/main..HEAD
+exit_status: 0
+4:57PM INF 13 commits scanned.
+4:57PM INF scanned ~680250 bytes (680.25 KB) in 670ms
+4:57PM INF no leaks found
+
+staged source export
+command: gitleaks dir --redact=100 --no-banner EXPORTED_SOURCE
+exit_status: 0
+4:57PM INF scanned ~4895345 bytes (4.90 MB) in 2.15s
+4:57PM INF no leaks found
+
+Final staged record, including dependency audit outputs
+command: python3 scripts/check_release.py
+exit_status: 0
+Release file checks passed (513 files). Run Gitleaks separately for secrets.
+command: gitleaks dir --redact=100 --no-banner EXPORTED_SOURCE
+exit_status: 0
+5:02PM INF scanned ~4900329 bytes (4.90 MB) in 1.11s
+5:02PM INF no leaks found

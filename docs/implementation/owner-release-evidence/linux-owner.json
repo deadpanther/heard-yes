@@ -1,0 +1,49 @@
+{
+  "report": "owner-release-rehearsal",
+  "version": 1,
+  "result": "pass",
+  "synthetic_only": true,
+  "gates": [
+    {
+      "name": "staff_enrollment_and_scope",
+      "status": "passed"
+    },
+    {
+      "name": "scripted_preview_and_immutable_restore",
+      "status": "passed"
+    },
+    {
+      "name": "diagnostics_preserve_unknown_live_availability",
+      "status": "passed"
+    },
+    {
+      "name": "handover_requires_separate_acceptance",
+      "status": "passed"
+    },
+    {
+      "name": "credential_rotation_revocation_and_last_admin",
+      "status": "passed"
+    },
+    {
+      "name": "policy_controls_real_source_and_stale_offers",
+      "status": "passed"
+    },
+    {
+      "name": "injected_uncertain_execution_never_replays",
+      "status": "passed"
+    }
+  ],
+  "not_validated": [
+    "live model/speech providers",
+    "vendor FHIR/calendar behavior",
+    "real external delivery",
+    "clinical use",
+    "browser layout"
+  ],
+  "launcher": {
+    "dedicated_process": true,
+    "inherited_environment": false,
+    "work_directory_removed": true,
+    "exit_status": 0
+  }
+}

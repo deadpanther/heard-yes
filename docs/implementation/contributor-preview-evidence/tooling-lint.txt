@@ -1,0 +1,6 @@
+source_commit: 575647585f55dff2c9bff19231a564a28f6bca28
+cwd: repository root
+command: uv run --locked --project backend ruff check scripts/dev.py scripts/verify_quickstart.py scripts/check_docs.py scripts/record_decision.py scripts/tests/test_dev.py scripts/tests/test_dev_lifecycle.py scripts/tests/test_quickstart_verification.py scripts/tests/test_docs.py scripts/tests/test_record_decision.py
+exit_status: 0
+
+All checks passed!

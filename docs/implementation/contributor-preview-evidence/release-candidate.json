@@ -1,0 +1,47 @@
+{
+  "artifact": "unpublished-developer-preview-candidate",
+  "prepared_at": "2026-11-16T07:28:32.295519+00:00",
+  "source_commit": "d7f39886f5d9de344bf119b3febfa4550eb8385c",
+  "source_tree": "aada7f63ba65cca1f12676ee685b0edb4081e452",
+  "archive": "open-front-desk-source-d7f39886f5d9.tar.gz",
+  "sha256": "4548b4c3602798a87737ef62f7cbc8305608915855ae4d3cb0eb4eb010b3bddb",
+  "checksums_file": "open-front-desk-source-d7f39886f5d9.tar.gz.sha256",
+  "source_file_count": 557,
+  "working_tree_clean": true,
+  "archive_matches_git_blob_contents_and_exec_bits": true,
+  "archive_owner_and_timestamps_normalized": true,
+  "extracted_source_secret_scan": "pass",
+  "git_history_included": false,
+  "tested_linux_commit": "4623a8b6819f63b0ccfa8d1de730e4194efafcbd",
+  "application_code_trees_unchanged": {
+    "backend": "89ed70b11f473a189349709c3d2733a71e9ccd87",
+    "frontend": "3a44622a06656bbec9250bdf117fd7e8573c1de0",
+    "scripts": "ee169e4012b9c59b76ed69061135a10cdd136aa4",
+    "deploy": "75d72ca3ee5f9b147013083d02d4df95fc6cb0fa"
+  },
+  "linux_result": "pass",
+  "linux_script_tests_exit_status": 0,
+  "linux_image_id": "sha256:9635103cf9ecba3a330715b209881dd2add411207b4331c55eeaa1f6215e88c7",
+  "independent_review": {
+    "model": "claude-opus-5-5",
+    "verdict": "VERIFIED",
+    "reviewed_commit": "5b93d36e8164c189000a93a10b235c32a736cb41",
+    "reviewed_archive_sha256": "c578644a70b33d57a314783b1018624d9356cea908fbbd3ad27ebb8ecd672458",
+    "parent_followups": "Stale-output cleanup and builder-argument regression; 59 macOS and local emulated Linux tests plus actual caller/source-preservation run passed. Final artifact rechecked by parent."
+  },
+  "hosted_ci": "retry refused before job steps; not green",
+  "superseded_candidates_directory": "superseded/",
+  "pull_requests": [
+    "https://github.com/deadpanther/open-front-desk-dev/pull/22",
+    "https://github.com/deadpanther/open-front-desk-dev/pull/23"
+  ],
+  "remaining_launch_gates": [
+    "hosted checks on release revision",
+    "three unfamiliar-developer walkthroughs",
+    "reporting-inbox delivery and monitoring verification",
+    "public-name and ownership/license/publication review"
+  ],
+  "public_release_created": false,
+  "visibility_changed": false,
+  "live_provider_or_clinical_acceptance_claimed": false
+}

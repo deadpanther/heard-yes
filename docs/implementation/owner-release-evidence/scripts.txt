@@ -1,0 +1,11 @@
+source_commit: f6a35d6d9a4b2b7c3553178eb5d64b77fec0b325
+cwd: .
+command: python3 -m unittest discover -s scripts/tests -q
+exit_status: 0
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.558s
+
+OK
+Generated compose.json, Caddyfile and .env.example. Review before starting services.
+Stack generation failed: FileExistsError

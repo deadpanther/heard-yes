@@ -1,0 +1,43 @@
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+backend/data/
+
+# Node
+node_modules/
+.next/
+.env*.local
+.ruff_cache/
+
+# Editor / tooling / OS
+.serena/
+.DS_Store
+*.tsbuildinfo
+
+# Private keys (FHIR SMART Backend Services, TLS)
+*.pem
+*.key
+
+# Runtime secrets, recordings, database backups, and generated evaluation transcripts
+.env.*
+!.env.example
+!.env.*.example
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.p12
+*.pfx
+*.log
+backend/evals/runs/
+backups/
+recordings/
+secrets/
+dist/
+
+# Third-party research captures stay local; publish the source index and our analysis.
+competitor-profiles/raw/*/*/scrapes/

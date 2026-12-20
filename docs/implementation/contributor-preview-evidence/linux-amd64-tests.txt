@@ -1,0 +1,7 @@
+Generated compose.json, Caddyfile and .env.example. Review before starting services.
+Stack generation failed: FileExistsError
+Linux toolchain build failed. See the private sibling .build.txt report.
+----------------------------------------------------------------------
+Ran 59 tests in 22.308s
+
+OK

@@ -1,0 +1,63 @@
+{
+  "report": "quickstart-source-verification",
+  "source_commit": "575647585f55dff2c9bff19231a564a28f6bca28",
+  "result": "pass",
+  "platform": "Darwin",
+  "machine": "arm64",
+  "unprivileged_execution": true,
+  "fresh_source_export": true,
+  "no_git_metadata_required": true,
+  "installed_locked_dependencies": true,
+  "command": "scripts/dev.py --smoke --frontend-port 3311 --backend-port 8104",
+  "exit_status": 0,
+  "timed_out": false,
+  "source_tree_before_sha256": "a9547199d58d2a20c9e7336f968587fa1e58b8969987fcc35baad23849d4b1b8",
+  "source_tree_after_sha256": "a9547199d58d2a20c9e7336f968587fa1e58b8969987fcc35baad23849d4b1b8",
+  "source_files_checked": 546,
+  "changed_source_paths": [],
+  "added_source_paths": [],
+  "generated_directories_excluded": [
+    ".next",
+    ".ruff_cache",
+    ".venv",
+    "__pycache__",
+    "dist",
+    "node_modules"
+  ],
+  "fixtures": [
+    {
+      "path": "backend/.env",
+      "contents": "OPENAI_API_KEY=synthetic-ignore-this\nEHR_BACKEND=fhir\nFHIR_BASE_URL=https://never-contact.invalid\n",
+      "before_sha256": "2c309d99f9662d3f7a89bacdf95a052c47f57509c82800c286b333f0db728ca5",
+      "after_sha256": "2c309d99f9662d3f7a89bacdf95a052c47f57509c82800c286b333f0db728ca5"
+    },
+    {
+      "path": "frontend/.env.local",
+      "contents": "BACKEND_URL=https://never-contact.invalid\nNEXT_PUBLIC_BUSINESS_PROFILE=salon\n",
+      "before_sha256": "4bedacd6d230507b71c87244473de676b16b295b6aa78490550a9a78684a493f",
+      "after_sha256": "4bedacd6d230507b71c87244473de676b16b295b6aa78490550a9a78684a493f"
+    },
+    {
+      "path": "backend/data/keep.txt",
+      "contents": "Existing synthetic development data must stay untouched.\n",
+      "before_sha256": "e0244dfd34a082c93f772e0d016bd31ff280365963a093cdf636144fecb5b9ae",
+      "after_sha256": "e0244dfd34a082c93f772e0d016bd31ff280365963a093cdf636144fecb5b9ae"
+    }
+  ],
+  "owned_demo_directories_removed": true,
+  "demo_ports_closed": true,
+  "installer_uv_cache_populated": true,
+  "installer_uv_cache_existed_before": false,
+  "caller_journey": {
+    "report": "developer-quickstart",
+    "synthetic_only": true,
+    "result": "pass",
+    "gates": [
+      "scripted_greeting",
+      "frontend_proxy",
+      "booking_after_confirmation",
+      "cancellation_after_confirmation"
+    ]
+  },
+  "independent_human_walkthroughs": 0
+}

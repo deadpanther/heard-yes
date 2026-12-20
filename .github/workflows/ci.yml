@@ -1,0 +1,130 @@
+# Offline only: no secrets are passed, so no test or eval can call a model, Deepgram, Cartesia or
+# LiveKit. The live golden eval (evals.run_golden) never runs here.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9 # v7
+        with:
+          version: "0.12.9"
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - run: uv sync --locked
+      - name: Verify standalone connector SDK
+        run: uv run --locked python connector_sdk/verify_install.py
+      - name: Rehearse the synthetic administrative pilot
+        run: uv run --locked python ../scripts/rehearse_pilot.py
+      - name: Rehearse owner administration and recovery
+        run: uv run --locked python ../scripts/rehearse_pilot.py --suite owner
+      - name: Audit locked runtime dependencies
+        run: python3 ../scripts/audit_python.py
+      - name: Lint
+        run: uv run ruff check .
+      - name: Tests
+        run: uv run pytest -q
+      - name: Eval schema (offline)
+        run: uv run pytest -q evals
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm audit --audit-level=moderate
+      - run: npm test
+      - run: npm run lint
+      - run: npm run build
+
+  quickstart:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9 # v7
+        with:
+          version: "0.12.9"
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Reproduce a fresh keyless caller setup
+        run: python3 scripts/verify_quickstart.py --frontend-port 3100 --backend-port 8100
+
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - run: python3 -m unittest discover -s scripts/tests
+      - run: python3 scripts/check_docs.py
+      - run: python3 scripts/check_release.py
+      - name: Scan Git history for secrets
+        run: >-
+          docker run --rm -v "$PWD:/repo" -w /repo
+          -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo
+          ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+          git --redact=100 --log-opts=--all
+      - run: python3 scripts/export_source.py
+      - name: Scan exported source for secrets
+        run: |
+          mkdir -p dist/review
+          tar -xzf dist/open-front-desk-source.tar.gz -C dist/review
+          docker run --rm -v "$PWD/dist/review/open-front-desk:/repo" -w /repo \
+            ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f \
+            dir /repo --redact=100
+
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9 # v7
+        with:
+          version: "0.12.9"
+      - run: python3 scripts/check_postgres.py --contracts-only
+
+  containers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: docker build -t voice-agent-release-backend ./backend
+      - run: python3 scripts/check_pilot_container.py
+      - run: python3 scripts/check_pilot_container.py --suite owner
+      - run: docker build -t voice-agent-release-frontend ./frontend
+      - run: python3 scripts/smoke_containers.py
+      - run: docker build --build-arg NEXT_PUBLIC_BUSINESS_PROFILE=salon -t voice-agent-release-salon-frontend ./frontend
+      - run: python3 scripts/smoke_businesses.py

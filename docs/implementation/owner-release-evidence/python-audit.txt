@@ -1,0 +1,10 @@
+source_commit: 70d537963403f12c5c34949ba4b6a2b236fbb8b4
+cwd: .
+command: python3 scripts/audit_python.py
+exit_status: 0
+
+Resolved 99 packages in 5ms
+WARNING:pip_audit._cli:--no-deps is supported, but users are encouraged to fully hash their pinned dependencies
+WARNING:pip_audit._cli:Consider using a tool like `pip-compile`: https://pip-tools.readthedocs.io/en/latest/#using-hashes
+No known vulnerabilities found
+Audited 85 locked runtime requirements; 0 packages with advisories.

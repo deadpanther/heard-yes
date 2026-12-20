@@ -1,0 +1,2 @@
+11:28PM INF scanned ~5091715 bytes (5.09 MB) in 870ms
+11:28PM INF no leaks found

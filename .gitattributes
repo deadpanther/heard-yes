@@ -1,0 +1,2 @@
+# The append-only TSV audit log uses Python's CSV dialect, including CRLF records.
+docs/implementation/decisions.tsv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

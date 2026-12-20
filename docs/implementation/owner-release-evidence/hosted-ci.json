@@ -1,0 +1,48 @@
+{
+  "head_sha": "282294ec14b728c2c497ed1a85651794029b9883",
+  "run_url": "https://github.com/deadpanther/open-front-desk-dev/actions/runs/43538188755",
+  "jobs_started": false,
+  "checks_command": "gh pr checks 22 -R deadpanther/open-front-desk-dev --json name,bucket,state,workflow,link",
+  "checks_exit_status": 0,
+  "checks": [
+    {
+      "bucket": "fail",
+      "link": "https://github.com/deadpanther/open-front-desk-dev/actions/runs/43538188755/job/132272194918",
+      "name": "backend",
+      "state": "FAILURE",
+      "workflow": "CI"
+    },
+    {
+      "bucket": "fail",
+      "link": "https://github.com/deadpanther/open-front-desk-dev/actions/runs/43538188755/job/132272194763",
+      "name": "frontend",
+      "state": "FAILURE",
+      "workflow": "CI"
+    },
+    {
+      "bucket": "fail",
+      "link": "https://github.com/deadpanther/open-front-desk-dev/actions/runs/43538188755/job/132272194962",
+      "name": "release",
+      "state": "FAILURE",
+      "workflow": "CI"
+    },
+    {
+      "bucket": "fail",
+      "link": "https://github.com/deadpanther/open-front-desk-dev/actions/runs/43538188755/job/132272194590",
+      "name": "postgres",
+      "state": "FAILURE",
+      "workflow": "CI"
+    },
+    {
+      "bucket": "fail",
+      "link": "https://github.com/deadpanther/open-front-desk-dev/actions/runs/43538188755/job/132272195048",
+      "name": "containers",
+      "state": "FAILURE",
+      "workflow": "CI"
+    }
+  ],
+  "annotation_messages": [
+    "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+    "\"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748\""
+  ]
+}

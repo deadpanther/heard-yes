@@ -1,0 +1,22 @@
+{
+  "checked_at": "2026-11-16T00:12:17.726974+00:00",
+  "services": [
+    {
+      "service": "backend",
+      "status": 200,
+      "url": "http://127.0.0.1:8002/ready",
+      "demo_mode": true
+    },
+    {
+      "service": "frontend",
+      "status": 200,
+      "url": "http://127.0.0.1:3000/"
+    },
+    {
+      "service": "voice",
+      "status": 200,
+      "url": "http://127.0.0.1:7880/"
+    }
+  ],
+  "duplicate_servers_started": false
+}

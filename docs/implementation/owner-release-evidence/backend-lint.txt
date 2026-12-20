@@ -1,0 +1,6 @@
+source_commit: 70d537963403f12c5c34949ba4b6a2b236fbb8b4
+cwd: backend
+command: uv run --locked ruff check .
+exit_status: 0
+
+All checks passed!

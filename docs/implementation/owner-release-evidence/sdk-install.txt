@@ -1,0 +1,15 @@
+source_commit: 70d537963403f12c5c34949ba4b6a2b236fbb8b4
+cwd: backend
+command: uv run --locked python connector_sdk/verify_install.py
+exit_status: 0
+
+Building source distribution...
+Building wheel from source distribution...
+Successfully built TEMP_DIRECTORY/connector-sdk-verify-5vpdfsz1/dist/voice_connector_sdk-1.0.0.tar.gz
+Successfully built TEMP_DIRECTORY/connector-sdk-verify-5vpdfsz1/dist/voice_connector_sdk-1.0.0-py3-none-any.whl
+Building wheel...
+Successfully built TEMP_DIRECTORY/connector-sdk-verify-5vpdfsz1/dist/checklist_preview-1.0.0-py3-none-any.whl
+Using CPython 3.12.11
+Creating virtual environment at: TEMP_DIRECTORY/connector-sdk-verify-5vpdfsz1/venv
+Activate with: source TEMP_DIRECTORY/connector-sdk-verify-5vpdfsz1/venv/bin/activate
+voice-connector-sdk 1.0.0 API 1 imports and conforms without the application

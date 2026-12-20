@@ -1,0 +1,20 @@
+.staff-shell .callback-pagination { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; }
+.staff-shell .callback-pagination p { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; text-align: center; }
+.staff-shell .callback-ownership { display: grid; gap: 7px; margin-top: 18px; font-size: 13px; overflow-wrap: anywhere; }
+.staff-shell .callback-assignment-meta { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.staff-shell .callback-handover { display: grid; gap: 10px; padding: 20px; margin-top: 20px; border-radius: 14px; background: var(--cream); }
+.staff-shell .callback-handover h3 { font-size: 16px; font-weight: 600; text-wrap: balance; }
+.staff-shell .callback-handover p { color: var(--muted); font-size: 13px; line-height: 1.65; text-wrap: pretty; }
+.staff-shell .callback-handover label { font-size: 12px; font-weight: 600; margin-top: 4px; }
+.staff-shell .callback-handover select, .staff-shell .callback-handover textarea { width: 100%; min-width: 0; min-height: 44px; padding: 10px 12px; border: 1px solid #ccd8c7; border-radius: 10px; background: white; color: var(--ink); font: inherit; }
+.staff-shell .callback-handover textarea { resize: vertical; }
+.staff-shell .callback-handover-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.staff-shell .callback-handover [role="alert"] { color: #9b2820; }
+.staff-shell .callback-handover :focus-visible, .staff-shell .callback-pagination :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.staff-shell button:disabled { opacity: .55; cursor: default; }
+@media (max-width: 650px) {
+  .staff-shell .callback-pagination { flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .staff-shell .callback-pagination p { order: -1; width: 100%; }
+  .staff-shell .callback-handover { padding: 16px; }
+  .staff-shell .callback-handover select, .staff-shell .callback-handover textarea { font-size: 16px; }
+}

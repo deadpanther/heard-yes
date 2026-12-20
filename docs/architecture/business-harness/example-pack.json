@@ -1,0 +1,84 @@
+{
+  "$comment": "PROPOSED SYNTAX ONLY. No compiler or referenced repair blocks are implemented. Not a runnable pack or an added app domain.",
+  "format": "business-pack/1",
+  "business_id": "garage-demo",
+  "starter": "host.general_us@1",
+  "presentation": {
+    "name": "Northside Auto",
+    "labels": {"party": "Customer", "subject": "Vehicle", "resource": "Inspection bay"},
+    "locale": "en-US"
+  },
+  "entities": [
+    {"id": "customer", "schema": "core.party@1"},
+    {"id": "vehicle", "schema": "auto.vehicle@1", "relation": "host.verified_owner_or_delegate@1"}
+  ],
+  "forms": [
+    {"id": "vehicle_intake", "restricts": "auto.inspection_intake@1", "required_fields": ["vehicle_ref", "concern", "driveability"],
+     "extra_fields": [{"name": "callback_window", "type": "enum", "values": ["morning", "afternoon"], "privacy": "private"}]},
+    {"id": "findings", "restricts": "auto.inspection_findings@1", "audience": "staff"}
+  ],
+  "services": [
+    {"id": "inspection", "duration_minutes": 45, "resource_kind": "inspection_bay",
+     "eligibility": "auto.inspection_eligibility@1", "subject_schema": "auto.vehicle@1"}
+  ],
+  "binding_slots": [
+    {"id": "bookings", "contract": "booking.single_resource@1"},
+    {"id": "quotes", "contract": "auto.quote_lifecycle@1"},
+    {"id": "messages", "contract": "communication.legacy_v1@1"}
+  ],
+  "recipes": [
+    {
+      "id": "inspection_and_quote",
+      "entry": "intake",
+      "subject_schema": "auto.vehicle@1",
+      "limits": {"max_nodes": 16, "max_collect_reasks": 3, "max_wait_seconds": 604800},
+      "nodes": [
+        {"id": "intake", "kind": "collect", "form": "vehicle_intake"},
+        {"id": "owner_check", "kind": "read", "capability": "core.subject_access@1",
+         "inputs": {"subject": "$intake.vehicle_ref"}},
+        {"id": "book", "kind": "action", "capability": "booking.reserve_single@1", "binding": "bookings",
+         "inputs": {"service": {"literal": "inspection"}, "vehicle": "$intake.vehicle_ref", "access": "$owner_check.evidence"},
+         "protocol": "host.caller_booking_confirmation@1"},
+        {"id": "inspection", "kind": "await_event", "event": "auto.inspection_recorded@1",
+         "form": "findings", "scope": "$book.case_ref"},
+        {"id": "quote", "kind": "action", "capability": "auto.quote_prepare@1", "binding": "quotes",
+         "inputs": {"findings": "$inspection.record_ref", "case": "$book.case_ref"},
+         "protocol": "host.staff_authored_record@1"},
+        {"id": "offer", "kind": "action", "capability": "auto.quote_offer_message@1", "binding": "messages",
+         "inputs": {"quote": "$quote.quote_ref", "quote_revision": "$quote.revision",
+                    "subject": {"literal": "Your inspection quote"}},
+         "protocol": "host.staff_approved_exact_message@1"},
+        {"id": "finish", "kind": "terminal", "outcome": "completed"},
+        {"id": "handoff", "kind": "handoff", "reason": "staff_follow_up"}
+      ],
+      "edges": [
+        {"from": "intake", "on": "valid", "to": "owner_check"},
+        {"from": "intake", "on": "tow_required", "to": "handoff"},
+        {"from": "owner_check", "on": "verified", "to": "book"},
+        {"from": "book", "on": "verified_booking", "to": "inspection"},
+        {"from": "inspection", "on": "authorized_event", "to": "quote"},
+        {"from": "quote", "on": "draft_created", "to": "offer"},
+        {"from": "offer", "on": "provider_accepted", "to": "finish"}
+      ],
+      "missing_outcomes": "host.safe_terminal_rules@1"
+    }
+  ],
+  "assistants": [
+    {"id": "service_desk", "purpose": "Help customers arrange an inspection and authorized staff prepare quotes.",
+     "entry_recipes": ["inspection_and_quote"], "instruction_slots": ["host.service_tone@1"]}
+  ],
+  "restrictions": [
+    {"capability": "auto.quote_offer_message@1", "allowed_actor_sets": ["host.enrolled_business_staff@1"],
+     "maximum_total_minor": 500000, "currency": "USD"}
+  ],
+  "scenarios": [
+    {"id": "happy", "fixture": "auto.inspection_quote_happy@1", "recipe": "inspection_and_quote",
+     "assertions": ["core.confirm_before_booking@1", "auto.quote_is_created@1", "core.exact_message_approval@1"]},
+    {"id": "wrong_owner", "fixture": "auto.subject_access_denied@1", "recipe": "inspection_and_quote",
+     "assertions": ["core.no_mutation@1"]},
+    {"id": "quote_changed", "fixture": "auto.quote_edit_after_approval@1", "recipe": "inspection_and_quote",
+     "assertions": ["core.new_approval_required@1"]},
+    {"id": "send_unknown", "fixture": "core.delivery_timeout@1", "recipe": "inspection_and_quote",
+     "assertions": ["core.uncertain_no_replay@1"]}
+  ]
+}

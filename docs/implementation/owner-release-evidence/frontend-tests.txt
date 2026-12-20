@@ -1,0 +1,230 @@
+source_commit: 70d537963403f12c5c34949ba4b6a2b236fbb8b4
+cwd: frontend
+command: npm test
+exit_status: 0
+
+
+> frontend@0.1.0 test
+> node --experimental-strip-types --test tests/*.test.mjs
+
+(node:4796) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://[workspace path] is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to [workspace path]
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ admin configuration parsing keeps only declared non-secret fields and validates revisions (2.901958ms)
+✔ configuration saves send the exact revision with a memory-only bearer and no automatic retry (53.711375ms)
+✔ admin auth, scope and stale saves use actionable safe errors (0.92575ms)
+✔ proxy forwards only the exact configuration path and preserves staff authentication (6.997ms)
+(node:4797) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://[workspace path] is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to [workspace path]
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ parses replies and drops non-string patient fields (2.598916ms)
+✔ accepts new backend agent names and an absent optional ticket (0.165458ms)
+✔ rejects malformed response boundaries without logging patient data (0.591125ms)
+✔ uses same-origin JSON requests without caching patient replies (50.121458ms)
+✔ turns expiry into an explicit recovery error (0.388ms)
+✔ honors rate-limit guidance and suppresses server details (0.54975ms)
+✔ distinguishes unavailable chat from unconfigured voice (0.338ms)
+✔ does not expose server details or session tokens in console errors (0.209833ms)
+✔ handles broken JSON, network loss, and voice cleanup without bodies (0.598209ms)
+(node:4798) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://[workspace path] is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to [workspace path]
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ reminder scheduling binds the exact revision and delivery time without a client actor (47.573916ms)
+✔ jobs are scoped to the selected task and cancellation never calls execute (0.654667ms)
+✔ opt-outs send evidence through the authenticated channel and validate the returned scope (0.530084ms)
+✔ callback acknowledgement uses a POST and preserves the recorded owner (1.729917ms)
+✔ the proxy forwards only the declared operational actions (7.206875ms)
+✔ closing an uncertain job records verification without executing or resending (0.329459ms)
+(node:4799) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://[workspace path] is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to [workspace path]
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ typed booking boundary accepts local policies and read-only FHIR without inventing local defaults (5.259291ms)
+✔ malformed booking duration, interval, weekday, exception and audit shapes fail closed (0.545125ms)
+✔ booking requests use same-origin auth headers, revision body, no-store and no credential URLs (69.52225ms)
+✔ booking HTTP 401 produces readable unauthorized feedback without exposing a raw response (1.040042ms)
+✔ booking HTTP 403 produces readable forbidden feedback without exposing a raw response (0.262125ms)
+✔ booking HTTP 404 produces readable missing feedback without exposing a raw response (1.247ms)
+✔ booking HTTP 409 produces readable conflict feedback without exposing a raw response (0.3635ms)
+✔ booking HTTP 422 produces readable invalid feedback without exposing a raw response (0.203375ms)
+✔ booking HTTP 503 produces readable unavailable feedback without exposing a raw response (0.210375ms)
+✔ FHIR booking refusal remains distinct from a revision conflict (0.369792ms)
+✔ unknown booking save outcome and malformed success require reload (0.445459ms)
+✔ stale booking recovery preserves draft and base until an explicit recovery choice (0.167583ms)
+✔ clean booking reload adopts newest values; an uncertain save requires an explicit choice (0.057ms)
+✔ booking entry renders credentials without exposing provider data before sign-in (307.473875ms)
+✔ real booking form renders durations, locations, weekly windows and each exception type (63.210667ms)
+✔ booking form disables controls during a write and explicitly reviews changed timezones (63.361709ms)
+(node:4800) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://[workspace path] is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to [workspace path]
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the clinic is the default caller-page brand (1.578584ms)
+✔ every installed profile has matching non-clinical caller branding (12.406334ms)
+✔ the salon page carries no clinic wording (0.121042ms)
+(node:4801) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://[workspace path] is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to [workspace path]
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ business defaults become an explicit first setup, with normalized website and services (2.312959ms)
+✔ published setup preserves connection restrictions and rejects accidental private website URLs (0.464333ms)
+✔ mismatched industry and disabled purposes prepare a publishable repair draft (0.166583ms)
+✔ business setup presents six types with a separate-workspace action and public details (483.202333ms)
+✔ use-case choices are explicit and unavailable workflows stay disabled (42.963458ms)
+✔ connections distinguish a real local preview from missing server setup (34.038709ms)
+(node:4802) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://[workspace path] is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to [workspace path]
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ clinic caller stays focused and staff navigation identifies the current page (1324.548375ms)
+✔ salon caller stays focused and staff navigation identifies the current page (214.598ms)
+✔ restaurant caller stays focused and staff navigation identifies the current page (159.810958ms)
+✔ bar caller stays focused and staff navigation identifies the current page (148.852125ms)
+✔ school caller stays focused and staff navigation identifies the current page (123.139416ms)
+✔ university caller stays focused and staff navigation identifies the current page (203.50325ms)
+✔ starting actions remain disabled until the caller can send a message (5.263708ms)
+✔ staff navigation clears the page credential before leaving, without clearing it on its active tab (6.574291ms)
+✔ render samples follow stylesheet link order even when chunk hashes sort differently (1.475667ms)
+✔ loaded-request search matches public references and titles without searching clinical payloads (0.254292ms)
+(node:4803) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://[workspace path] is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to [workspace path]
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ medication source parsing rejects malformed, duplicated or mislabeled evidence (4.753292ms)
+✔ source capture uses the exact task revision, no-store and an encoded task reference (74.102625ms)
+✔ reconciliation renders exact evidence with no default patient-use assertion (7.429459ms)
+✔ unknown data stays explicit and a stale editor disables both fieldsets (0.932041ms)
+✔ saved evidence shows the exact reports alongside named sources and FHIR allergy statuses (3.552666ms)
+✔ saved evidence retrieval is read-only and bound to revision, patient and snapshot (2.656958ms)
+✔ entered-in-error and prohibiting sources do not ask for a patient-use assertion (3.069042ms)
+(node:4804) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://[workspace path] is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to [workspace path]
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ preview sends the exact unsaved candidate and current base without publishing or retrying (44.524166ms)
+✔ preview and snapshot boundaries drop extras and reject malformed scenario modes or revision data (0.77425ms)
+✔ revision history and restore use safe selectors and exact current base, with a new resulting revision (0.925ms)
+✔ diagnostics parsing allows only fixed safe outcome/evidence categories and strips provider bodies (0.493917ms)
+✔ diagnostics reads existing evidence with in-memory authorization and no probe body (0.364ms)
+✔ all operation errors remain safe and stale previews/restores require reload instead of retry (1.909834ms)
+✔ standalone diagnostics sign-in masks credentials and empty worker evidence is explicitly unknown (346.909292ms)
+✔ preview shows scripted scope and useful failures rather than a live-model safety claim (66.458167ms)
+✔ restore compares saved field values and waits for an explicit confirmation (56.206917ms)
+(node:4805) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://[workspace path] is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to [workspace path]
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ overview parses unavailable sections without inventing zero metrics (1.481875ms)
+✔ overview requests keep credentials in headers and never read error bodies (70.655875ms)
+✔ attention panels show unavailable states and uncertainty without a retry action (964.516125ms)
+✔ owner pages have one active navigation link and caller pages remain focused (18.903625ms)
+✔ focus links accept bounded public references, not arbitrary input (0.4455ms)
+(node:4806) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://[workspace path] is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to [workspace path]
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ owner routes forward only declared methods and fixed paths (57.196375ms)
+✔ medication source capture reaches only the staff workflow route (2.814125ms)
+✔ forwards allowed routes with only safe headers (0.435958ms)
+✔ keeps the query string and the staff token (0.264875ms)
+✔ refuses backend routes the UI doesn't use (0.357834ms)
+✔ an unreachable backend is a 502, logged without the session id (0.466625ms)
+✔ oversized bodies are refused before reaching the backend (0.608625ms)
+✔ stopping voice passes the backend's 204 through (0.505291ms)
+✔ a declared oversized body is rejected without reading it (0.56325ms)
+✔ a chunked oversized body is cancelled before the remainder is buffered (1.520625ms)
+✔ only a trusted single client IP is forwarded in gateway mode (6.712292ms)
+✔ passes Twilio's signature through on the webhook route (2.188833ms)
+✔ passes LiveKit's signed token and the exact body through on its webhook route (0.528084ms)
+(node:4808) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://[workspace path] is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to [workspace path]
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ SMS suppression is read for the selected workflow and exact revision (55.086416ms)
+✔ resumption sends the exact stop event and verification note without executing a message (1.169834ms)
+✔ the proxy exposes the inbound signature path and preserves its signed form (5.635708ms)
+(node:4810) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://[workspace path] is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to [workspace path]
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ parses tickets and drops non-string caller fields (2.131333ms)
+✔ sends the token as a bearer header, never in the URL (53.959084ms)
+✔ maps auth, disabled and missing-ticket responses (0.626208ms)
+✔ keeps only well-formed transcript lines (0.735958ms)
+✔ private full-history search uses a JSON body, exact metadata and no-store (0.930583ms)
+✔ rejects malformed pagination and revisions at the typed boundary (0.385167ms)
+✔ handover and acceptance send explicit revisions without client authority (0.693209ms)
+✔ maps stale ownership and invalid assignees without displaying provider bodies (0.492958ms)
+✔ safe roster parsing discards credential-management fields (0.303834ms)
+✔ refuses a search response for a different page than requested (0.263ms)
+(node:4811) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://[workspace path] is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to [workspace path]
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ filter controls label search scope, announce results and offer clear recovery (420.907958ms)
+✔ filter changes reset a later page while retaining the other filters (5.084584ms)
+✔ overlapping polls and query/token/signout changes discard stale list, detail and mutation results (0.248083ms)
+✔ ownership controls distinguish assignment from acceptance and prevent silent theft (590.468958ms)
+✔ handover form labels a deliberate unaccepted assignment and requires a reason (74.910583ms)
+(node:4812) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://[workspace path] is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to [workspace path]
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ team parsing projects only declared safe membership and event fields (4.217292ms)
+✔ team parsing refuses malformed membership, authority, timestamps and revisions (0.591708ms)
+✔ issued-access parsing requires a local credential for the matching active member (0.350417ms)
+✔ admin requests keep credentials in headers and target identifiers in bodies, with no retry (49.744458ms)
+✔ mutation clients reject a mismatched target or a success without the requested state change (0.873041ms)
+✔ safe errors do not echo server details, credentials or fetch exception messages (1.566041ms)
+✔ controls protect the last admin, inactive staff, OIDC credentials and pending or uncertain state (0.171375ms)
+✔ completed changes update the member and bounded safe history without retaining issued credentials (10.714417ms)
+(node:4813) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://[workspace path] is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to [workspace path]
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ standalone team panel starts signed out with masked credentials and no invented workspace header value (7.199125ms)
+✔ the list disables last-admin revocation and OIDC rotation and passes exact targets to confirmations (49.56325ms)
+✔ enrollment uses only server-supplied existing roles and never submits a new credential (1.775292ms)
+✔ revocation and rotation have explicit confirmations, self-access warnings and pending controls (1.240084ms)
+✔ issued credential controls mask by default, reveal only on request and explicitly discard (0.53725ms)
+(node:4814) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://[workspace path] is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to [workspace path]
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ restaurant staff login and task summary show the right business and contact labels (1089.368542ms)
+✔ bar staff login and task summary show the right business and contact labels (130.038ms)
+✔ school staff login and task summary show the right business and contact labels (115.066584ms)
+✔ university staff login and task summary show the right business and contact labels (113.506709ms)
+(node:4815) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://[workspace path] is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to [workspace path]
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ parses task boundaries and drops internal session credentials and unknown fields (2.2035ms)
+✔ rejects malformed task roles, states, revisions, payloads, and approval records (0.575042ms)
+✔ audit events and provider receipts remain attached to the exact request (0.272958ms)
+✔ platform parsing accepts scoped catalog data without exposing connector credentials (0.284542ms)
+✔ platform preserves the server's domain-specific workflow availability (0.211125ms)
+✔ clinical authority is not inherited from administrative privileges (0.219959ms)
+✔ execution requires matching approval revision and content hash (0.191833ms)
+✔ uncertain actions offer only role-permitted manual reconciliation (0.13325ms)
+✔ chart parsing preserves unavailable data and source provenance (0.217333ms)
+✔ an agent review packet must explicitly remain unpersisted (0.187666ms)
+✔ requests use only the bearer header, encoded identifiers, and no-store (33.304958ms)
+✔ filters and action revision are sent using the declared API contract (0.660083ms)
+✔ creation sends reported fields and never fabricates an actor or approval (0.248333ms)
+✔ manual reconciliation records evidence without calling an execution endpoint (0.241167ms)
+✔ auth, permission, conflict, and unavailable responses have safe actionable errors (0.918625ms)
+✔ failed mutations are not automatically retried or logged with patient data (0.244125ms)
+✔ chart and unsaved packet endpoints are scoped to explicit patient/request references (0.783208ms)
+✔ mismatched patient snapshots and task histories fail closed (0.713708ms)
+ℹ tests 141
+ℹ suites 0
+ℹ pass 141
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3925.961166

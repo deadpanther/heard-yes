@@ -1,0 +1,6 @@
+source_commit: 70d537963403f12c5c34949ba4b6a2b236fbb8b4
+cwd: .
+command: python3 scripts/smoke_containers.py
+exit_status: 0
+
+Container smoke passed: gateway, private apps, rate limits, staff auth and acknowledgement, medication review, scheduled reminders, staff alerts, channel and signed inbound SMS opt-outs, readiness, private logs.

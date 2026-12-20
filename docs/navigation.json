@@ -1,0 +1,82 @@
+{
+  "sections": [
+    {
+      "title": "Start and contribute",
+      "description": "Try the application with fictional records, understand the code and make a focused change.",
+      "entries": [
+        {"path": "quickstart.md"},
+        {"path": "contributor-workflow.md"},
+        {"path": "architecture.md"},
+        {"path": "contributing/starter-issues.md"},
+        {"path": "contributing/quickstart-feedback.md"},
+        {"path": "../MAINTAINERS.md"},
+        {"path": "../CODE_OF_CONDUCT.md"}
+      ]
+    },
+    {
+      "title": "Operate the front desk",
+      "description": "Set up the supported business profiles and use the authenticated owner and staff workspaces.",
+      "entries": [
+        {"path": "business-profiles.md"},
+        {"path": "setup-admin-and-ui.md"},
+        {"path": "owner-workspace.md"},
+        {"path": "guided-business-setup.md"},
+        {"path": "admin-configuration.md"},
+        {"path": "operations.md"},
+        {"path": "medication-workbench.md"}
+      ]
+    },
+    {
+      "title": "Deploy and integrate",
+      "description": "Configure an operator-controlled installation and verify each external boundary separately.",
+      "entries": [
+        {"path": "deployment.md"},
+        {"path": "runbook.md"},
+        {"path": "voice-providers.md"},
+        {"path": "postgres.md"},
+        {"path": "multi-business.md"},
+        {"path": "ehr-integration.md"},
+        {"path": "google-calendar-onboarding.md"},
+        {"path": "../backend/connector_sdk/README.md"},
+        {"path": "../backend/app/integrations/README.md"},
+        {"path": "offline-business-packs.md"}
+      ]
+    },
+    {
+      "title": "Verify and release",
+      "description": "Run synthetic checks, inspect source-referenced evidence and distinguish publication from live deployment readiness.",
+      "entries": [
+        {"path": "pilot-rehearsal.md"},
+        {"path": "dependencies.md"},
+        {"path": "production-readiness.md"},
+        {"path": "release.md"},
+        {"path": "frontend-release.md"},
+        {"path": "release-validation.md"},
+        {"path": "implementation/owner-release-validation.md"},
+        {"path": "implementation/contributor-preview.md"},
+        {"path": "implementation/linux-preview-validation.md"},
+        {"path": "../CHANGELOG.md"},
+        {"path": "../SECURITY.md"}
+      ]
+    },
+    {
+      "title": "Plans and research",
+      "description": "These documents contain proposals and historical observations. Their presence does not establish delivered support.",
+      "entries": [
+        {"path": "owner-feature-roadmap.md"},
+        {"path": "agent-platform-roadmap.md"},
+        {"path": "ecosystem-research.md"},
+        {"path": "obsidian-ui-assessment.md"},
+        {"path": "open-source-launch-plan.md"}
+      ]
+    },
+    {
+      "title": "Implementation records and design proposals",
+      "description": "Internal delivery records and source snapshots support review. They are separate from the operator guides above.",
+      "entries": [
+        {"path": "implementation/", "title": "Implementation records"},
+        {"path": "architecture/", "title": "Design proposals"}
+      ]
+    }
+  ]
+}

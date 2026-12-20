@@ -1,0 +1,26 @@
+# Never in the image: secrets, patient data, local environments
+.env
+.env.*
+!.env.example
+data/
+*.db
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Not needed at run time
+tests/
+evals/
+connector_sdk/tests/
+connector_sdk/examples/
+connector_sdk/verify_install.py
+livekit.dev.yaml
+Dockerfile
+.dockerignore
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+*.log

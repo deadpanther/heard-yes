@@ -1,0 +1,43 @@
+{
+  "run_url": "https://github.com/deadpanther/open-front-desk-dev/actions/runs/43538582769",
+  "attempt": 2,
+  "status": "completed",
+  "conclusion": "failure",
+  "head_sha": "2623195b5a58b171e6f0a80ee4a0aeb7d0ca6892",
+  "jobs": [
+    {
+      "name": "backend",
+      "status": "completed",
+      "conclusion": "failure",
+      "steps": 0
+    },
+    {
+      "name": "release",
+      "status": "completed",
+      "conclusion": "failure",
+      "steps": 0
+    },
+    {
+      "name": "containers",
+      "status": "completed",
+      "conclusion": "failure",
+      "steps": 0
+    },
+    {
+      "name": "frontend",
+      "status": "completed",
+      "conclusion": "failure",
+      "steps": 0
+    },
+    {
+      "name": "postgres",
+      "status": "completed",
+      "conclusion": "failure",
+      "steps": 0
+    }
+  ],
+  "first_failure_annotations": [
+    "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+    "\"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748\""
+  ]
+}

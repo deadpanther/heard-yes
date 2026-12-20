@@ -1,0 +1,57 @@
+# Backend + frontend. LiveKit runs on the host (see docs/runbook.md, "Containers").
+#   docker compose up --build        -> http://localhost:${FRONTEND_PORT:-3100}
+# Host ports default to 3100/8100 so they don't collide with `npm run dev` / `fastapi dev`.
+services:
+  backend:
+    build: ./backend
+    env_file:
+      - path: ./backend/.env  # API keys; read at run time, never copied into the image
+        required: false
+    environment:
+      DATABASE_PATH: /app/data/ehr.db
+      # The receiver in this container reaches LiveKit on the host; the browser uses localhost.
+      # Voice media also needs a LiveKit config reachable from both (runbook: "Containers").
+      LIVEKIT_URL: ${LIVEKIT_URL_FROM_CONTAINER:-ws://host.docker.internal:7880}
+      LIVEKIT_PUBLIC_URL: ${LIVEKIT_PUBLIC_URL:-ws://localhost:7880}
+      WEB_CONCURRENCY: "1"  # the app refuses to start with more (in-process state)
+      # The container runs in UTC; scheduling must use the clinic's wall clock. Set CLINIC_TIMEZONE in
+      # your shell or a root .env to change it (this wins over backend/.env).
+      CLINIC_TIMEZONE: ${CLINIC_TIMEZONE:-America/New_York}
+    volumes:
+      - backend-data:/app/data
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8100}:8000"  # debugging only; the browser goes through the frontend
+    extra_hosts:
+      - "host.docker.internal:host-gateway"  # Linux; built in on Docker Desktop
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        BACKEND_URL: http://backend:8000
+        LIVEKIT_PUBLIC_URL: ${LIVEKIT_PUBLIC_URL:-ws://localhost:7880}
+        NEXT_PUBLIC_BUSINESS_PROFILE: ${BUSINESS_PROFILE:-clinic}  # caller-page wording; match the backend's
+    environment:
+      BACKEND_URL: http://backend:8000  # read at run time by the /api proxy
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-3100}:3000"  # this machine only; put TLS + a real proxy in front to expose it
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Local HAPI FHIR R4 server for EHR adapter development. Opt-in, never started by default:
+  #   docker compose --profile fhir-dev up -d hapi
+  #   cd backend && uv run python -m app.ehr.fhir.seed --base-url http://localhost:8090/fhir
+  # In-memory database (H2): everything is gone when the container stops. Synthetic data only.
+  hapi:
+    image: hapiproject/hapi:v8.12.0-2
+    profiles: ["fhir-dev"]
+    environment:
+      hapi.fhir.fhir_version: R4
+    ports:
+      - "127.0.0.1:8090:8080"
+
+volumes:
+  backend-data:

@@ -1,0 +1,161 @@
+Using CPython 3.12.16 interpreter at: /usr/local/bin/python3.12
+Creating virtual environment at: .venv
+Resolved 99 packages in 73ms
+   Building voice-connector-sdk @ file://SOURCE_EXPORT/backend/connector_sdk
+      Built voice-connector-sdk @ file://SOURCE_EXPORT/backend/connector_sdk
+Downloading aiohttp (1.8MiB)
+Downloading numpy (16.0MiB)
+Downloading openai (2.3MiB)
+Downloading psycopg-binary (5.0MiB)
+Downloading pygments (1.2MiB)
+Downloading cryptography (4.5MiB)
+Downloading uvloop (4.3MiB)
+Downloading ruff (10.1MiB)
+Downloading anthropic (2.2MiB)
+Downloading pydantic-core (2.1MiB)
+Downloading twilio (2.4MiB)
+Downloading livekit (11.3MiB)
+Downloading fhir-resources (2.2MiB)
+ Downloaded pygments
+ Downloaded aiohttp
+ Downloaded pydantic-core
+ Downloaded fhir-resources
+ Downloaded anthropic
+ Downloaded openai
+ Downloaded twilio
+ Downloaded uvloop
+ Downloaded cryptography
+ Downloaded psycopg-binary
+ Downloaded ruff
+ Downloaded livekit
+ Downloaded numpy
+Prepared 95 packages in 2.59s
+Installed 95 packages in 423ms
+ + agent-detector==2.0.0
+ + aiofiles==25.1.0
+ + aiohappyeyeballs==2.7.1
+ + aiohttp==3.14.5
+ + aiohttp-retry==2.9.1
+ + aiosignal==1.4.0
+ + annotated-doc==0.0.5
+ + annotated-types==0.8.0
+ + anthropic==2.4.0
+ + anyio==4.16.0
+ + attrs==26.1.0
+ + certifi==2026.10.23
+ + cffi==2.1.1
+ + charset-normalizer==3.5.2
+ + click==8.5.0
+ + cryptography==50.0.2
+ + deepgram-sdk==7.17.0
+ + detect-installer==0.2.1
+ + dnspython==2.9.2
+ + docstring-parser==0.18.0
+ + email-validator==2.3.0
+ + fastapi==0.162.0
+ + fastapi-cli==0.0.32
+ + fastapi-cloud-cli==0.26.0
+ + fastar==0.12.0
+ + fhir-core==1.1.12
+ + fhir-resources==8.3.0
+ + frozenlist==1.8.0
+ + googleapis-common-protos==1.76.0
+ + h11==0.16.0
+ + httpcore==1.0.9
+ + httpcore2==2.16.0
+ + httptools==0.9.0
+ + httpx==0.28.1
+ + httpx2==2.16.0
+ + idna==3.20
+ + iniconfig==2.3.1
+ + jinja2==3.1.6
+ + jiter==0.18.0
+ + livekit==1.2.0
+ + livekit-api==1.2.2
+ + livekit-protocol==1.1.29
+ + markdown-it-py==4.2.0
+ + markupsafe==3.0.4
+ + mdurl==0.1.2
+ + multidict==7.2.1
+ + numpy==2.5.4
+ + openai==3.45.0
+ + opentelemetry-api==1.45.2
+ + opentelemetry-exporter-http-transport==0.66b2
+ + opentelemetry-exporter-otlp-common==0.66b2
+ + opentelemetry-exporter-otlp-proto-common==1.45.2
+ + opentelemetry-exporter-otlp-proto-http==1.45.2
+ + opentelemetry-proto==1.45.2
+ + opentelemetry-sdk==1.45.2
+ + opentelemetry-semantic-conventions==0.66b2
+ + packaging==26.3
+ + pluggy==1.7.0
+ + propcache==0.5.4
+ + protobuf==7.36.2
+ + psycopg==3.3.8
+ + psycopg-binary==3.3.8
+ + pycparser==3.12
+ + pydantic==2.14.2
+ + pydantic-core==2.50.2
+ + pydantic-extra-types==2.11.1
+ + pydantic-settings==2.16.2
+ + pygments==2.21.0
+ + pyjwt==2.15.1
+ + pytest==9.2.0
+ + python-dotenv==1.2.4
+ + python-multipart==0.0.33
+ + pyyaml==6.0.3
+ + requests==2.34.2
+ + rich==15.0.0
+ + rich-toolkit==0.20.6
+ + rignore==0.8.1
+ + ruff==0.17.3
+ + sentry-sdk==2.73.0
+ + shellingham==1.5.4
+ + sniffio==1.3.1
+ + starlette==1.10.0
+ + truststore==0.10.5
+ + twilio==9.13.0
+ + typer==0.27.3
+ + types-protobuf==7.35.1.20260906
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + urllib3==2.8.0
+ + uvicorn==0.54.0
+ + uvloop==0.23.0
+ + voice-connector-sdk==1.0.0 (from file://SOURCE_EXPORT/backend/connector_sdk)
+ + watchfiles==1.3.0
+ + websockets==17.4
+ + yarl==1.25.1
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 377 packages, and audited 384 packages in 28s
+
+149 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+npm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.2
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.2
+npm notice To update run: npm install -g npm@12.2.2
+npm notice
+{"ts": "2026-11-16T01:10:19.018+00:00", "level": "WARNING", "logger": "app.main", "msg": "Demo mode (AGENT_MODEL=demo): replies are scripted by rules, not an AI model. Set a provider model and key for real conversations.", "request_id": null}
+
+> frontend@0.1.0 dev
+> next dev --hostname 127.0.0.1 --port 3311
+
+▲ Next.js 16.4.5 (Turbopack)
+- Local:         http://127.0.0.1:3311
+- Network:       http://127.0.0.1:3311
+✓ Ready in 1006ms
+✓ Running next.config.ts took 311ms
+- Cache Components enabled
+- Partial Prefetching enabled
+- Experiments (use with caution):
+  · turbopackAdditionalRoots
+
+○ Compiling / ...
+
+Scripted demo: http://127.0.0.1:3311
+No model keys or voice services used. Ctrl+C stops this demo and removes its records.
+{"report": "developer-quickstart", "synthetic_only": true, "result": "pass", "gates": ["scripted_greeting", "frontend_proxy", "booking_after_confirmation", "cancellation_after_confirmation"]}

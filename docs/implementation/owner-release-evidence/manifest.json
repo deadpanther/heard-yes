@@ -1,0 +1,114 @@
+{
+  "source_commit": "70d537963403f12c5c34949ba4b6a2b236fbb8b4",
+  "validation_tooling_commit": "f6a35d6d9a4b2b7c3553178eb5d64b77fec0b325",
+  "frontend_tree": "44a16d8da3f07544a47f105b4d3d0a1c1cb36ed0",
+  "backend_tree": "89ed70b11f473a189349709c3d2733a71e9ccd87",
+  "raw_output_redactions": "Personal filesystem paths and generated temporary-directory prefixes only, if present.",
+  "checks": [
+    {
+      "file": "backend-lint.txt",
+      "sha256": "faebfce8ad270d101a9dc640e9645e206605739d0b6b283e513b7615381fff20"
+    },
+    {
+      "file": "backend.txt",
+      "sha256": "a92432f73680086fbab2c5a68baac30c42d168632288768122b81e16cd66c6ef"
+    },
+    {
+      "file": "browser-390.json",
+      "sha256": "e31869250e28e377b98d293e63b69645d19cd5b7a09b85dd93ef0391ae0d0a1c"
+    },
+    {
+      "file": "container-smoke.txt",
+      "sha256": "36a5f0407ef19616ab327e34cdcd4fedb765f2d8d27fe32c175774128c201b19"
+    },
+    {
+      "file": "frontend-build.txt",
+      "sha256": "349e4b1cc683268c612b9795fe4bd522be5820a611b559c59363374eb8250156"
+    },
+    {
+      "file": "frontend-lint.txt",
+      "sha256": "b747b1cd3a58dd799adc351f28045280c5dddb08fb1fe5270139673af749268c"
+    },
+    {
+      "file": "frontend-tests.txt",
+      "sha256": "ff54777948681d90ea429955add7cbae2e7ba0908c92d675cca1985e7c221c07"
+    },
+    {
+      "file": "hosted-ci.json",
+      "sha256": "86ccb908aa8b72a7cd4c5007e3f6a945fa0dd8319f653517c3858e5849221431"
+    },
+    {
+      "file": "linux-owner.json",
+      "sha256": "104e26d1bc9cdda6ebc5551ec06fe60bd1a946bc35e1aff7577d9717e1607b5b"
+    },
+    {
+      "file": "linux-pilot.json",
+      "sha256": "ece9f0b8dc5d4d6bb021b8df7459db3ade9cc76386214033081aa0bfc0829f03"
+    },
+    {
+      "file": "local-runtime.json",
+      "sha256": "3b923397a9b357ebc76dd45b92b7761ba1704fa2c20b3d49b4d1f5e30a344ec1"
+    },
+    {
+      "file": "npm-audit.txt",
+      "sha256": "5fcd259d5b3b18701d60d17d2029a52cadb558ff3e5ff228a8303cd95af7ea5f"
+    },
+    {
+      "file": "offline-evals.txt",
+      "sha256": "4159d84ff60668c7a98b29d0c65e864ce7309011b1cf613097710e9b47f8f8ec"
+    },
+    {
+      "file": "postgres.txt",
+      "sha256": "4479ae57948ffe0e3ed07a259734fded2fd656ee76b40160ec5fbcece85a9675"
+    },
+    {
+      "file": "python-audit.txt",
+      "sha256": "3446ad9b80939db5197ed25f4c9bda9b1c496575dd4905ac6e501f5c30add3d5"
+    },
+    {
+      "file": "scripts.txt",
+      "sha256": "875631ee95eccc449168f0a0bc66be104de88248a2fa5e5e4815bceb0a9d5be7"
+    },
+    {
+      "file": "sdk-install.txt",
+      "sha256": "d9be51beaafd8fdb714eac3c796323fbab7f228451575d39855cdaba7e952cfe"
+    },
+    {
+      "file": "security.txt",
+      "sha256": "018f495e5b8dc659d28ba1e765419a5b263815cc5b25caecd687721fc7453dea"
+    }
+  ],
+  "images": [
+    {
+      "id": "sha256:cf125a17372f40c80c999efc2fc4596596e3ee886550f3088f982146ce0a790a",
+      "platform": "linux/amd64",
+      "source_revision_label": "70d537963403f12c5c34949ba4b6a2b236fbb8b4"
+    },
+    {
+      "id": "sha256:92cc71e0e6f84a30772e0959eb9d6c33a85caf8105a1af12813de1cc37434b60",
+      "platform": "linux/amd64",
+      "source_revision_label": null
+    }
+  ],
+  "browser_evidence_source_commit": "d491b34dd74e2a1dbcb8f839bc6d7192f3964a2c",
+  "frontend_unchanged_since_browser_check": true,
+  "container_commands": [
+    {
+      "command": "python3 scripts/check_pilot_container.py --suite owner --report REPORT.json",
+      "exit_status": 0,
+      "report": "linux-owner.json"
+    },
+    {
+      "command": "python3 scripts/check_pilot_container.py --suite pilot --report REPORT.json",
+      "exit_status": 0,
+      "report": "linux-pilot.json"
+    }
+  ],
+  "output_normalization": "Trailing whitespace and extra final blank lines removed; other output retained.",
+  "hosted_ci": {
+    "run_url": "https://github.com/deadpanther/open-front-desk-dev/actions/runs/43538188755",
+    "head_sha": "282294ec14b728c2c497ed1a85651794029b9883",
+    "jobs_started": false,
+    "reason": "GitHub account billing or spending-limit block; no hosted test result."
+  }
+}

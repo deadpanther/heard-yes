@@ -1,0 +1,20 @@
+# Never in the image: secrets, local data, installed or built output (rebuilt inside)
+.env
+.env.*
+!.env.example
+data/
+.venv/
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+Dockerfile
+.dockerignore
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+*.log
+tests/

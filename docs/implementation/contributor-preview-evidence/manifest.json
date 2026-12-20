@@ -1,0 +1,124 @@
+{
+  "source_commit": "575647585f55dff2c9bff19231a564a28f6bca28",
+  "backend_regression_source_commit": "4c33eb4fc79b22953b2668ca16c4cd8f55468d06",
+  "backend_tree_unchanged": true,
+  "backend_tree": "89ed70b11f473a189349709c3d2733a71e9ccd87",
+  "output_normalization": "ANSI terminal controls and trailing whitespace removed. Personal and task temporary paths redacted.",
+  "checks": [
+    {
+      "file": "backend-focused.txt",
+      "sha256": "d751d7f32439c1cb733282a98c2ae41b1e761a71298ff22eb7f36846630830e3"
+    },
+    {
+      "file": "fresh-source.json",
+      "sha256": "05c7dcb04d20513e000a97443bd1a3f508a62830e2c376233a2830b0d04676ee"
+    },
+    {
+      "file": "fresh-source.txt",
+      "sha256": "92d7c1b80f3898b85eaafd17485a29a19b85dd1f03c44d6fa7ed5cdb5f3513af"
+    },
+    {
+      "file": "frontend-build.txt",
+      "sha256": "a7739df4bf6d7403454851d7157f812bd44cb7edb704bd75ea8798b374574374"
+    },
+    {
+      "file": "frontend-lint.txt",
+      "sha256": "fb772af17a4285db6dabdcbd9c37fedbb27af19fb51e43a1089f47d32e43a744"
+    },
+    {
+      "file": "frontend-tests.txt",
+      "sha256": "389230fd48c604dcb43e968d70a574b9bc47c78deb66c310be6206cee2a20943"
+    },
+    {
+      "file": "host-script-tests.txt",
+      "sha256": "00097da96f1fe0982c88cd293a059b32f465b90ebf7fe2ef0853449bce2ffe04"
+    },
+    {
+      "file": "hosted-ci-retry.json",
+      "sha256": "5f3572a93380f5dd65b3066c222f2ab4d5911140ba2f84b9a0c22ba45cbe1d78"
+    },
+    {
+      "file": "hosted-ci.json",
+      "sha256": "44a93d63ba640292ceb7381da3bfa80ca148bbdc3bfdecb4f06ff95a41fdec54"
+    },
+    {
+      "file": "linux-amd64-build.txt",
+      "sha256": "ce3fd86f2f01db3252c8f5b5c148bb58560b1e134d60f863f9ccb0ac82bf96f3"
+    },
+    {
+      "file": "linux-amd64-tests.txt",
+      "sha256": "a4954e5d384cf8543d89b3872a1e968f75474da353a0b07c7dc4b34b7b99ca5d"
+    },
+    {
+      "file": "linux-amd64.json",
+      "sha256": "6063fe69d81cac0ccdf19a7ac64e6ecbd537184427ac8cb9fa69388dcae09d3d"
+    },
+    {
+      "file": "linux-amd64.txt",
+      "sha256": "8bbc993c74063562a0352a4600e033c9c3236a5cd716f7f185789aa602a0a6cb"
+    },
+    {
+      "file": "linux-source-scan.txt",
+      "sha256": "79e08637eaab6ece7f552cfd06f62cfd48f9b16178bb361ae2320e52c79912c1"
+    },
+    {
+      "file": "linux-tooling-lint.txt",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "file": "release-candidate-scan.txt",
+      "sha256": "234af9d8850c0af7c3ad1a0737a96878e6738c01e6d5e477ae4356aa3c8a10e0"
+    },
+    {
+      "file": "release-candidate.json",
+      "sha256": "004069d6102d4933586443f91eaf6a8da86bf4f93991393280ac287dc7ece3db"
+    },
+    {
+      "file": "resumed-services.json",
+      "sha256": "57a334dd711f0bfaaad3d81087353b62b51e9c1bbcbcc95657c1b6b850ef936d"
+    },
+    {
+      "file": "scripts.txt",
+      "sha256": "a9f5b6e802817d175471078c85cb231b33dcd40dbca76fa4a37bed163be1fdc3"
+    },
+    {
+      "file": "security.txt",
+      "sha256": "5d1807f4e7a23df698b1d3cbae3acf4e39a02e24e377a594fe0376f5980384bb"
+    },
+    {
+      "file": "tooling-lint.txt",
+      "sha256": "95fc237d2bd1c49dc4ea2f37f3e0107b672ea243f2481f73d498f3a044e00627"
+    }
+  ],
+  "independent_review": {
+    "model": "claude-opus-5-5",
+    "head": "e41217720faba9be0a0b5379c63949679c5a2d80",
+    "verdict": "VERIFIED locally; hosted CI and Linux INCONCLUSIVE",
+    "parent_followups": "Installer interruption coverage, package-tool environment additions and verifier child-cleanup signal masking; locally tested at 575647585f55dff2c9bff19231a564a28f6bca28"
+  },
+  "frontend_validation_source_commit": "3e47d3767e43da991ec4b7b9031cf940783ea38c",
+  "frontend_tree_unchanged": true,
+  "frontend_tree": "3a44622a06656bbec9250bdf117fd7e8573c1de0",
+  "linux_verification": {
+    "source_commit": "4623a8b6819f63b0ccfa8d1de730e4194efafcbd",
+    "source_tree": "5355e21dfc4a3b0220d0afcd3b98d6715c74c747",
+    "platform": "linux/amd64",
+    "script_tests_passed": 59,
+    "execution": "unprivileged local Docker on ARM host with emulation",
+    "hosted_ci": "not executed; retry refused before job steps"
+  },
+  "linux_independent_review": {
+    "model": "claude-opus-5-5",
+    "source_commit": "5b93d36e8164c189000a93a10b235c32a736cb41",
+    "verdict": "VERIFIED",
+    "post_review_fix_commit": "4623a8b6819f63b0ccfa8d1de730e4194efafcbd",
+    "parent_validation": "59 macOS/Linux tests plus actual source/caller/cleanup journey passed"
+  },
+  "release_candidate": {
+    "source_commit": "d7f39886f5d9de344bf119b3febfa4550eb8385c",
+    "archive": "open-front-desk-source-d7f39886f5d9.tar.gz",
+    "sha256": "4548b4c3602798a87737ef62f7cbc8305608915855ae4d3cb0eb4eb010b3bddb",
+    "publication_status": "unpublished local candidate",
+    "later_audit_commit_is_documentation_only": true
+  }
+}

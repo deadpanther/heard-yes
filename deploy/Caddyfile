@@ -1,0 +1,51 @@
+{
+	log default {
+		format filter {
+			wrap json
+			fields {
+				request>uri delete
+				request>headers delete
+			}
+		}
+	}
+}
+
+{$APP_DOMAIN} {
+	request_body {
+		max_size 1MB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+	# Staff API uses its own strong bearer token. Browser Basic auth must not replace it.
+	handle /api/staff/* {
+		reverse_proxy frontend:3000 {
+			header_up X-Forwarded-For {remote_host}
+		}
+	}
+	# Twilio callbacks have no browser Basic auth; backend signatures use the exact configured URLs.
+	@twilio_callbacks path /api/webhooks/twilio/status /api/webhooks/twilio/inbound
+	handle @twilio_callbacks {
+		reverse_proxy frontend:3000 {
+			header_up X-Forwarded-For {remote_host}
+			header_up -Authorization
+		}
+	}
+	# LiveKit room webhooks (phone calls): no Basic auth, and its signed Authorization token must pass.
+	handle /api/webhooks/livekit {
+		reverse_proxy frontend:3000 {
+			header_up X-Forwarded-For {remote_host}
+		}
+	}
+	handle {
+		basic_auth {
+			{env.APP_USERNAME} {env.APP_PASSWORD_HASH}
+		}
+		reverse_proxy frontend:3000 {
+			header_up X-Forwarded-For {remote_host}
+			header_up -Authorization
+		}
+	}
+	# No access log: chat paths contain session bearer tokens.
+}

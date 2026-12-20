@@ -1,0 +1,21 @@
+# Local LiveKit for voice development, with the browser, this backend and LiveKit on one machine.
+# Run from backend/:  livekit-server --dev --config livekit.dev.yaml   (--dev accepts the short dev secret)
+# .env:  LIVEKIT_URL=ws://localhost:7880  LIVEKIT_API_KEY=devkey  LIVEKIT_API_SECRET=secret
+#
+# Media stays on loopback. Plain `livekit-server --dev` advertises the LAN IP, and on a Mac with the
+# firewall blocking incoming connections, WebRTC to that IP failed to connect (POST .../voice -> 502).
+# Loopback connected every time. Not for remote callers: use LiveKit Cloud or a real deployment instead.
+port: 7880
+bind_addresses: [127.0.0.1]
+rtc:
+  tcp_port: 7881
+  udp_port: 7882
+  node_ip: 127.0.0.1  # the address advertised in ICE candidates
+  use_external_ip: false  # no STUN lookup of the public IP
+  enable_loopback_candidate: true
+  interfaces:
+    includes: [lo0]  # macOS loopback; `lo` on Linux
+keys:
+  devkey: secret  # LiveKit's well-known dev pair (the one --dev uses); local only
+logging:
+  level: info  # --dev would otherwise log at debug

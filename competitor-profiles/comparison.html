@@ -1,0 +1,54 @@
+<figure id="frontdesk-market-comparison" aria-labelledby="market-matrix-title">
+  <style>
+    #frontdesk-market-comparison { margin: 0; color: var(--foreground); }
+    #frontdesk-market-comparison table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    #frontdesk-market-comparison th, #frontdesk-market-comparison td { padding: 10px 3px; text-align: center; vertical-align: middle; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+    #frontdesk-market-comparison th:first-child, #frontdesk-market-comparison td:first-child { text-align: left; width: 38%; }
+    #frontdesk-market-comparison th { font-weight: 500; }
+    #frontdesk-market-comparison button { background: transparent; border: 0; color: var(--foreground); font: inherit; padding: 4px 0; text-align: left; }
+    #frontdesk-market-comparison button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 4px; }
+    #frontdesk-market-comparison .source-mark { color: var(--chart-1); }
+    #frontdesk-market-comparison .private-mark { color: var(--warning); }
+    #frontdesk-market-comparison .source-detail { margin-top: 12px; min-height: 80px; }
+    #frontdesk-market-comparison figcaption { margin-top: 8px; color: var(--muted-foreground); }
+  </style>
+  <h3 id="market-matrix-title">Similar products exist at different layers</h3>
+  <table aria-label="Product layer and source availability, checked November 13, 2026">
+    <thead><tr><th scope="col">Offering</th><th scope="col">Hosted app</th><th scope="col">App source</th><th scope="col">Runtime source</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><button class="cursor-interaction" type="button" data-market="ours" aria-pressed="true">Open Front Desk</button></th><td>—</td><td class="private-mark">Private</td><td>—</td></tr>
+      <tr><th scope="row"><button class="cursor-interaction" type="button" data-market="assort" aria-pressed="false">Assort Health</button></th><td class="source-mark" aria-label="Hosted application documented">●</td><td>?</td><td>—</td></tr>
+      <tr><th scope="row"><button class="cursor-interaction" type="button" data-market="frontdesk" aria-pressed="false">My AI Front Desk</button></th><td class="source-mark" aria-label="Hosted application documented">●</td><td>?</td><td>—</td></tr>
+      <tr><th scope="row"><button class="cursor-interaction" type="button" data-market="lobby" aria-pressed="false">LobbyStack</button></th><td class="source-mark" aria-label="Hosted application documented">●</td><td>MIT</td><td>—</td></tr>
+      <tr><th scope="row"><button class="cursor-interaction" type="button" data-market="deskroute" aria-pressed="false">DeskRoute</button></th><td>—</td><td>AGPL-3.0</td><td>—</td></tr>
+      <tr><th scope="row"><button class="cursor-interaction" type="button" data-market="voicedesk" aria-pressed="false">VoiceDesk</button></th><td>—</td><td>MIT</td><td>—</td></tr>
+      <tr><th scope="row"><button class="cursor-interaction" type="button" data-market="livekit" aria-pressed="false">LiveKit Agents</button></th><td>—</td><td>—</td><td>Apache-2.0</td></tr>
+      <tr><th scope="row"><button class="cursor-interaction" type="button" data-market="bolna" aria-pressed="false">Bolna</button></th><td>—</td><td>—</td><td>MIT core</td></tr>
+    </tbody>
+  </table>
+  <figcaption>● Documented offering · ? Complete-service source license not established · — Outside the compared scope. Repository licenses describe the checked component. No competitor runtime was tested.</figcaption>
+  <div class="source-detail" aria-live="polite"><span data-market-detail></span> <a data-market-source target="_blank" rel="noopener noreferrer">Source</a></div>
+  <script>
+    (() => {
+      const root = document.getElementById('frontdesk-market-comparison');
+      const evidence = {
+        ours: ['MIT-licensed application. Verified booking and staff workflows are implemented. Google Calendar is a mirror, not the booking source.', 'https://github.com/deadpanther/open-front-desk'],
+        assort: ['Healthcare scheduling, appointment changes and administrative requests. The product page explicitly describes deterministic scheduling rules.', 'https://www.assorthealth.com/inbound'],
+        frontdesk: ['Packaged small-business receptionist. Its published subscription includes voice minutes and other communication tools.', 'https://www.myaifrontdesk.com/pricing'],
+        lobby: ['MIT-licensed receptionist application with Google Calendar booking, appointment changes and human transfer; hosted and self-hosted options documented.', 'https://github.com/lobbystack/lobbystack'],
+        deskroute: ['AGPL-3.0 application with LiveKit calls, Google Calendar, a staff dashboard and documented availability rechecks.', 'https://github.com/PrabhatMattoo/DeskRoute'],
+        voicedesk: ['MIT-licensed white-label application with business presets and a keyless dashboard. Live voice has separate provider requirements.', 'https://github.com/opentoolsorg/voicedesk'],
+        livekit: ['Apache-2.0 agent framework with provider integrations and tests. Useful infrastructure; application scheduling and authorization remain work for its adopter.', 'https://github.com/livekit/agents'],
+        bolna: ['MIT voice orchestration core. Its README explicitly distinguishes the closed hosted APIs and no-code UI.', 'https://github.com/bolna-ai/bolna']
+      };
+      const select = (key) => {
+        if (!evidence[key]) key = 'ours';
+        root.querySelectorAll('[data-market]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.market === key)));
+        root.querySelector('[data-market-detail]').textContent = evidence[key][0];
+        root.querySelector('[data-market-source]').href = evidence[key][1];
+      };
+      root.querySelectorAll('[data-market]').forEach(button => button.addEventListener('click', () => select(button.dataset.market)));
+      select('ours');
+    })();
+  </script>
+</figure>

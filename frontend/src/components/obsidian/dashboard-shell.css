@@ -1,0 +1,87 @@
+/* Adapted from ObsidianUI Dashboard Shell (MIT); palette and sizing belong to this app. */
+.obsidian-dashboard-shell {
+  --obsidian-dashboard-shell-background: var(--cream);
+  --obsidian-dashboard-shell-sidebar: #fff;
+  --obsidian-dashboard-shell-muted: var(--soft);
+  --obsidian-dashboard-shell-border: var(--line);
+  --obsidian-dashboard-shell-foreground: var(--ink);
+  --obsidian-dashboard-shell-text-muted: var(--muted);
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  color: var(--obsidian-dashboard-shell-foreground);
+  background: var(--obsidian-dashboard-shell-background);
+}
+.dashboard-sidebar, .dashboard-drawer { display: flex; flex-direction: column; flex-shrink: 0; background: var(--obsidian-dashboard-shell-sidebar); }
+.dashboard-sidebar { position: relative; border-right: 1px solid var(--line); }
+.dashboard-brand { display: flex; gap: 12px; align-items: center; min-height: 96px; padding: 24px 22px; }
+.dashboard-brand > .brand { min-width: 0; flex: 1; gap: 10px; font-size: 17px; letter-spacing: -.5px; }
+.dashboard-brand .brand-mark { width: 34px; height: 36px; border-radius: 12px 12px 12px 4px; flex-shrink: 0; }
+.dashboard-brand .brand-mark svg { width: 22px; height: 22px; }
+.dashboard-brand .brand-subtitle { font-size: 8px; letter-spacing: 2px; margin-top: 6px; }
+.dashboard-brand .brand-custom-name { font-size: 16px; max-width: 160px; letter-spacing: -.3px; }
+.dashboard-brand .dashboard-business-name { display: block; max-width: 146px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0; font-size: 10px; line-height: 1.5; color: var(--muted); }
+.dashboard-navigation { flex: 1; min-height: 0; overflow-y: auto; padding: 12px; }
+.dashboard-nav-group + .dashboard-nav-group { margin-top: 28px; }
+.dashboard-nav-group > p { color: var(--muted); font-size: 10px; font-weight: 650; letter-spacing: 1.2px; text-transform: uppercase; padding: 0 12px; margin: 0 0 10px; }
+.dashboard-nav-group ul { display: grid; gap: 4px; padding: 0; margin: 0; list-style: none; }
+.dashboard-nav-group a { position: relative; display: flex; align-items: center; gap: 11px; min-height: 44px; border-radius: 10px; padding: 10px 12px; color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 500; line-height: 1.4; transition: background-color 150ms, color 150ms; }
+.dashboard-nav-group a:hover { background: #f4f6f1; color: var(--ink); }
+.dashboard-nav-group a[aria-current="page"] { background: var(--soft); color: var(--green); font-weight: 650; }
+.dashboard-nav-group a > svg { width: 18px; height: 18px; flex-shrink: 0; }
+.dashboard-nav-group a > span:not(.dashboard-current-marker) { min-width: 0; }
+.dashboard-current-marker { width: 5px; height: 5px; border-radius: 50%; background: currentColor; margin-left: auto; flex-shrink: 0; }
+.dashboard-sidebar-footer { padding: 20px 22px; border-top: 1px solid var(--line); }
+.dashboard-sidebar-footer p { color: var(--muted); font-size: 11px; line-height: 1.7; margin: 6px 0 0; }
+.dashboard-sidebar-footer strong { font-weight: 600; color: var(--ink); font-size: 12px; }
+.dashboard-resize { position: absolute; inset-block: 0; right: -4px; width: 8px; cursor: col-resize; touch-action: none; z-index: 2; }
+.dashboard-resize:hover, .dashboard-resize:focus-visible { background: #24634b22; outline: 2px solid var(--green); outline-offset: -2px; }
+.dashboard-body { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; outline: none; }
+.dashboard-header { display: flex; flex-shrink: 0; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; padding: 16px 32px; background: #fff; border-bottom: 1px solid var(--line); }
+.dashboard-breadcrumb { display: flex; gap: 14px; align-items: center; min-width: 0; }
+.dashboard-breadcrumb-root { display: inline-flex; gap: 14px; color: var(--muted); font-size: 12px; }
+.dashboard-breadcrumb-root > span { color: #b5c2b8; }
+.dashboard-breadcrumb > p { margin: 0; font-weight: 600; font-size: 13px; }
+.dashboard-header-actions { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
+.dashboard-button, .dashboard-action-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; border: 1px solid var(--line); border-radius: 9px; padding: 9px 13px; font: inherit; font-size: 12px; font-weight: 550; color: var(--ink); background: #fff; text-decoration: none; transition: background-color 150ms, color 150ms, box-shadow 150ms; }
+.dashboard-button:hover:not(:disabled), .dashboard-action-link:hover { background: var(--soft); }
+.dashboard-button--primary, .dashboard-action-link--primary { background: var(--green); color: #fff; border-color: var(--green); }
+.dashboard-button--primary:hover:not(:disabled), .dashboard-action-link--primary:hover { background: #1b503d; }
+.dashboard-button > svg, .dashboard-action-link > svg { width: 16px; height: 16px; flex-shrink: 0; }
+.dashboard-icon-button { width: 44px; min-height: 44px; padding: 10px; flex-shrink: 0; }
+.dashboard-icon-button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.dashboard-menu-button { display: none; }
+.dashboard-session-note { display: flex; flex-shrink: 0; align-items: flex-start; justify-content: flex-end; gap: 7px; padding: 9px 32px; color: var(--muted); background: #fafbf8; border-bottom: 1px solid var(--line); font-size: 11px; line-height: 1.6; }
+.dashboard-session-note svg { width: 14px; height: 14px; flex-shrink: 0; margin-top: 2px; }
+.dashboard-content { flex: 1; min-height: 0; overflow: auto; scrollbar-gutter: stable; outline: none; }
+.dashboard-drawer-layer { position: absolute; inset: 0; z-index: 40; }
+.dashboard-scrim { position: absolute; inset: 0; background: #142b235c; animation: dashboard-fade 150ms ease-out; }
+.dashboard-drawer { position: absolute; inset-block: 0; left: 0; width: 284px; max-width: 88%; box-shadow: 12px 0 40px #142b2324; animation: dashboard-slide 180ms cubic-bezier(.2,0,0,1); }
+.dashboard-drawer .dashboard-brand { padding: 22px 16px; }
+@keyframes dashboard-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dashboard-slide { from { transform: translateX(-16px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@media (max-width: 959px) {
+  .dashboard-sidebar { display: none; }
+  .dashboard-menu-button { display: inline-flex; }
+  .dashboard-header { min-height: 72px; padding: 14px 20px; }
+  .dashboard-breadcrumb { gap: 12px; }
+  .dashboard-breadcrumb-root { display: none; }
+  .dashboard-session-note { padding-inline: 20px; text-align: left; justify-content: flex-start; }
+}
+@media (max-width: 500px) {
+  .dashboard-header { padding: 12px 15px; gap: 10px; }
+  .dashboard-breadcrumb { gap: 9px; }
+  .dashboard-breadcrumb > p { font-size: 12px; }
+  .dashboard-header-actions { gap: 6px; }
+  .dashboard-preview-label { display: none; }
+  .dashboard-header-actions .dashboard-action-link { width: 40px; padding: 10px; }
+  .dashboard-header-actions .dashboard-action-link > svg:last-child { display: none; }
+  .dashboard-session-note { padding-inline: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-drawer, .dashboard-scrim { animation: none; }
+  .obsidian-dashboard-shell button, .obsidian-dashboard-shell a { transition: none; }
+}

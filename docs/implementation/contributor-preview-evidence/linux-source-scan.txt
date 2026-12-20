@@ -1,0 +1,6 @@
+source_commit: 4623a8b6819f63b0ccfa8d1de730e4194efafcbd
+command: git archive SOURCE_COMMIT, then gitleaks dir --redact=100 --no-banner SOURCE_SNAPSHOT
+exit_status: 0
+
+11:24PM INF scanned ~5087709 bytes (5.09 MB) in 823ms
+11:24PM INF no leaks found

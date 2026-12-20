@@ -1,0 +1,17 @@
+[project]
+name = "voice-connector-sdk"
+version = "1.0.0"
+description = "Public types and offline conformance checks for reviewed Open Front Desk connector plugins"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = ["pydantic>=2.11,<3"]
+
+[build-system]
+requires = ["uv_build>=0.12.9,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv]
+# Rebuild the non-editable install in the backend environment whenever SDK source changes.
+cache-keys = [{ file = "pyproject.toml" }, { file = "src/**/*.py" }]

@@ -1,0 +1,36 @@
+# Weekly update PRs for dependencies, CI actions and base images. CI checks each one.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+  - package-ecosystem: uv
+    directory: /backend
+    schedule: { interval: weekly }
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule: { interval: weekly }
+    groups:
+      react:  # react and react-dom must move together (npm ci fails on a mismatch)
+        patterns: [react, react-dom, "@types/react", "@types/react-dom"]
+      dev-tooling:
+        dependency-type: development
+    ignore:
+      # typescript-eslint doesn't support TypeScript 7 yet; lift once it does.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
+      # eslint-config-next's plugins (import, jsx-a11y, react) accept ESLint 9 at most; lift once they do.
+      - dependency-name: eslint
+        update-types: [version-update:semver-major]
+      # Types must not run ahead of the Node runtime (22, see the Dockerfile).
+      - dependency-name: "@types/node"
+        update-types: [version-update:semver-major]
+  - package-ecosystem: docker
+    directories: [/backend, /frontend]
+    schedule: { interval: weekly }
+    ignore:
+      # Base image majors move by hand: Node to the next LTS only, Python with the app.
+      - dependency-name: node
+        update-types: [version-update:semver-major]
+      - dependency-name: python
+        update-types: [version-update:semver-major, version-update:semver-minor]

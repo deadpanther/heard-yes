@@ -1,0 +1,16 @@
+source_commit: 575647585f55dff2c9bff19231a564a28f6bca28 plus staged validation documentation
+
+command: python3 scripts/check_release.py
+exit_status: 0
+Release file checks passed (544 files). Run Gitleaks separately for secrets.
+
+command: gitleaks dir --redact=100 --no-banner EXPORTED_SOURCE
+exit_status: 0
+4:55PM INF scanned ~5040510 bytes (5.04 MB) in 906ms
+4:55PM INF no leaks found
+
+command: gitleaks git --redact=100 --no-banner --log-opts=2623195..HEAD
+exit_status: 0
+4:55PM INF 6 commits scanned.
+4:55PM INF scanned ~156062 bytes (156.06 KB) in 83.4ms
+4:55PM INF no leaks found

@@ -1,0 +1,8 @@
+source_commit: 3e47d3767e43da991ec4b7b9031cf940783ea38c
+cwd: frontend
+command: npm run lint
+exit_status: 0
+
+
+> frontend@0.1.0 lint
+> eslint

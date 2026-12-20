@@ -1,0 +1,25 @@
+{
+  "frontend_tree": "763231b682be9462ffeea2f74bf313a807cde7df",
+  "upstream_commit": "09d0abb42c1938af10d1cccf36a685b6081a7082",
+  "platform": "Darwin arm64",
+  "unit_tests": {
+    "passed": 144,
+    "failed": 0
+  },
+  "local_commands_passed": [
+    "npm test",
+    "npm run lint",
+    "npm run build",
+    "python3 scripts/check_docs.py",
+    "python3 scripts/check_release.py"
+  ],
+  "browser_environment": "production Next server against disposable synthetic owner backend on loopback",
+  "runtime_dependencies_added": 0,
+  "evidence_sha256": {
+    "owner-pages.json": "5bf60eff24a029a497948ce98912b7d5776c0d5e7695f7c63f4041446720914e",
+    "build.txt": "d0ab1a99e2cc28fb6ac98617415eed9fe10ffcf351e320512b820331d869a645",
+    "lint.txt": "17344376e114c331e696e43ed9f9cdc50339d48bb90a67aac1e94d5a3e75a773",
+    "browser.json": "754a464cfab26141f456f14852a9cd55fbf5b60539ca913aa4b28e9e5596be2f"
+  },
+  "output_normalization": "Trailing whitespace and terminal progress carriage returns normalized; content unchanged."
+}

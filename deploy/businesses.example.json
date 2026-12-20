@@ -1,0 +1,46 @@
+{
+  "businesses": [
+    {
+      "id": "clinic",
+      "domain": "clinic.example.com",
+      "profile": "clinic",
+      "timezone": "America/New_York",
+      "backend_env": "../secrets/clinic.env"
+    },
+    {
+      "id": "salon",
+      "domain": "salon.example.com",
+      "profile": "salon",
+      "timezone": "America/Los_Angeles",
+      "backend_env": "../secrets/salon.env"
+    },
+    {
+      "id": "restaurant",
+      "domain": "restaurant.example.com",
+      "profile": "restaurant",
+      "timezone": "America/New_York",
+      "backend_env": "../secrets/restaurant.env"
+    },
+    {
+      "id": "bar",
+      "domain": "bar.example.com",
+      "profile": "bar",
+      "timezone": "America/New_York",
+      "backend_env": "../secrets/bar.env"
+    },
+    {
+      "id": "school",
+      "domain": "school.example.com",
+      "profile": "school",
+      "timezone": "America/New_York",
+      "backend_env": "../secrets/school.env"
+    },
+    {
+      "id": "university",
+      "domain": "university.example.com",
+      "profile": "university",
+      "timezone": "America/New_York",
+      "backend_env": "../secrets/university.env"
+    }
+  ]
+}

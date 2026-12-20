@@ -1,0 +1,7 @@
+source_commit: 4c33eb4fc79b22953b2668ca16c4cd8f55468d06
+cwd: backend
+command: uv run --locked pytest -q tests/test_demo_mode.py tests/test_owner_preview_lifecycle.py tests/test_owner_rehearsal.py
+exit_status: 0
+
+.............                                                            [100%]
+13 passed in 26.79s

@@ -1,0 +1,84 @@
+{
+  "runner_exit_status": 0,
+  "source_commit": "4623a8b6819f63b0ccfa8d1de730e4194efafcbd",
+  "source_tree": "5355e21dfc4a3b0220d0afcd3b98d6715c74c747",
+  "verification": {
+    "report": "quickstart-source-verification",
+    "source_commit": "4623a8b6819f63b0ccfa8d1de730e4194efafcbd",
+    "result": "pass",
+    "platform": "Linux",
+    "machine": "x86_64",
+    "unprivileged_execution": true,
+    "fresh_source_export": true,
+    "no_git_metadata_required": true,
+    "installed_locked_dependencies": true,
+    "command": "scripts/dev.py --smoke --frontend-port 3311 --backend-port 8104",
+    "exit_status": 0,
+    "timed_out": false,
+    "source_tree_before_sha256": "1e09a4234b618634a4eb6f3ce1767d91a3678e49613fac5e22c3d649f420ba31",
+    "source_tree_after_sha256": "1e09a4234b618634a4eb6f3ce1767d91a3678e49613fac5e22c3d649f420ba31",
+    "source_files_checked": 560,
+    "changed_source_paths": [],
+    "added_source_paths": [],
+    "generated_directories_excluded": [
+      ".next",
+      ".ruff_cache",
+      ".venv",
+      "__pycache__",
+      "dist",
+      "node_modules"
+    ],
+    "fixtures": [
+      {
+        "path": "backend/.env",
+        "contents": "OPENAI_API_KEY=synthetic-ignore-this\nEHR_BACKEND=fhir\nFHIR_BASE_URL=https://never-contact.invalid\n",
+        "before_sha256": "2c309d99f9662d3f7a89bacdf95a052c47f57509c82800c286b333f0db728ca5",
+        "after_sha256": "2c309d99f9662d3f7a89bacdf95a052c47f57509c82800c286b333f0db728ca5"
+      },
+      {
+        "path": "frontend/.env.local",
+        "contents": "BACKEND_URL=https://never-contact.invalid\nNEXT_PUBLIC_BUSINESS_PROFILE=salon\n",
+        "before_sha256": "4bedacd6d230507b71c87244473de676b16b295b6aa78490550a9a78684a493f",
+        "after_sha256": "4bedacd6d230507b71c87244473de676b16b295b6aa78490550a9a78684a493f"
+      },
+      {
+        "path": "backend/data/keep.txt",
+        "contents": "Existing synthetic development data must stay untouched.\n",
+        "before_sha256": "e0244dfd34a082c93f772e0d016bd31ff280365963a093cdf636144fecb5b9ae",
+        "after_sha256": "e0244dfd34a082c93f772e0d016bd31ff280365963a093cdf636144fecb5b9ae"
+      }
+    ],
+    "owned_demo_directories_removed": true,
+    "demo_ports_closed": true,
+    "installer_uv_cache_populated": true,
+    "installer_uv_cache_existed_before": false,
+    "caller_journey": {
+      "report": "developer-quickstart",
+      "synthetic_only": true,
+      "result": "pass",
+      "gates": [
+        "scripted_greeting",
+        "frontend_proxy",
+        "booking_after_confirmation",
+        "cancellation_after_confirmation"
+      ]
+    },
+    "independent_human_walkthroughs": 0
+  },
+  "script_tests_exit_status": 0,
+  "tool_versions": {
+    "python": "3.12.16",
+    "node": "v22.23.4",
+    "uv": "uv 0.12.9 (x86_64-unknown-linux-musl)",
+    "git": "git version 2.39.5"
+  },
+  "runner_unprivileged": true,
+  "report": "linux-quickstart-container",
+  "result": "pass",
+  "requested_platform": "linux/amd64",
+  "image_id": "sha256:9635103cf9ecba3a330715b209881dd2add411207b4331c55eeaa1f6215e88c7",
+  "local_docker_transport": "unix",
+  "dockerfile_sha256": "4847a1ab6918893f9e5474b57784da59dd75ee4d530b745c839f1d198cc3ad29",
+  "owned_container_removed": true,
+  "host_ports_published": false
+}
