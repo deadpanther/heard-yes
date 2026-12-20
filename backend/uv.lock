@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.14'",
@@ -2441,7 +2441,7 @@ wheels = [
 
 [[package]]
 name = "twilio"
-version = "9.13.0"
+version = "9.14.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
@@ -2449,9 +2449,9 @@ dependencies = [
     { name = "pyjwt" },
     { name = "requests" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/56/6f/f892d801a16b1de21e03ec3786ded94599499193429dccae5e7f95489192/twilio-9.13.0.tar.gz", hash = "sha256:3d110011db53354b7fe8480b469db0d4fcf082fafb73b50820c7d7d6e1c9dac1", size = 1817289, upload-time = "2026-11-06T09:35:59.568Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/53/24/fcfc55fab006400c31ffb23084371c137399b54f74767bed0877031bbff0/twilio-9.14.1.tar.gz", hash = "sha256:ed07c3ab44cac4f9e607175e652f7647f91b58ec5eef4d9fe1261362fa928ea7", size = 1836005, upload-time = "2026-12-15T13:52:03.155Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/2c/50/069e982c83c8a864a97cb0a247562233b230686d8c201572d1054c541be5/twilio-9.13.0-py2.py3-none-any.whl", hash = "sha256:a73eb7139f47ed0ad934e9cf0a26cd0add6b86e6ca4aec5964624a9ea588c11c", size = 2527728, upload-time = "2026-11-06T09:35:57.824Z" },
+    { url = "https://files.pythonhosted.org/packages/7e/1e/3ee88e79510c8a983afaa5c8ec6ff7612f38444fdf9f4f5a7cc42fb5ae71/twilio-9.14.1-py2.py3-none-any.whl", hash = "sha256:cfb1e5bb411fb3784d4fb339be8dd90b8c4fdcedd80a3219724468eda2ce2cec", size = 2551869, upload-time = "2026-12-15T13:52:01.059Z" },
 ]
 
 [[package]]
