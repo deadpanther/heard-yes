@@ -20,7 +20,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "fhir-resources==8.3.0",
+    "fhir-resources==8.4.0",
     "pytest>=9.2.0",
     "ruff==0.17.3",
     "twilio>=9.13.0",
