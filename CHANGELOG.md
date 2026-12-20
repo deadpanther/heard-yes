@@ -1,9 +1,11 @@
 # Changelog
 
-## Unreleased developer preview
+## 0.1.0 developer preview (2026-12-20)
 
-This section describes work prepared for the first application developer preview. No public
-application release or live-provider acceptance is claimed. The independent connector SDK
+The first public developer preview, tagged `v0.1.0` and published as a GitHub pre-release.
+It is source only: no hosted service, container image or package is published. No live-provider
+acceptance is claimed, and the three unfamiliar-developer quickstart walkthroughs in the
+[launch plan](docs/open-source-launch-plan.md) have not been run. The independent connector SDK
 has its own API version and is installed from source.
 
 ### Added
@@ -16,8 +18,8 @@ has its own API version and is installed from source.
   and an HTTP smoke check for booking and cancellation after confirmation.
 - A local unprivileged Linux/amd64 verifier using a read-only source snapshot, pinned toolchain,
   lifecycle tests and measured source-preservation checks.
-- Contributor navigation, an architecture walkthrough, review guidance and starter-issue drafts.
-- A code of conduct using an existing project-maintainer address for private reports,
+- Contributor navigation, an architecture walkthrough, review guidance and five starter issues.
+- A code of conduct with a private reporting address,
   with the repository owner responsible for monitoring and response.
 - Authenticated owner overview, full-history private callback search and revisioned handover
   with separate acceptance.
@@ -34,6 +36,12 @@ has its own API version and is installed from source.
 - Narrow-screen owner navigation overflow and disposable preview cleanup after SIGTERM.
 - Booking-policy occupancy reads across a provider's full history. Bounded reads preserve
   both appointments' buffers and appointments spanning a search window.
+
+### Dependencies
+
+- Next.js 16.5.3, which carries upstream security fixes, with cryptography 51.0.1, openai 3.72.0,
+  twilio 9.14.1 and livekit-client 2.26.3. These were checked by the offline suites and the
+  keyless demo, not against live providers.
 
 ### Limits
 

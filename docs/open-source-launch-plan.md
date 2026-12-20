@@ -8,9 +8,11 @@ in a private repository, `deadpanther/open-front-desk-dev`. CI and PR links reco
 `docs/implementation/` point there and are not publicly readable.
 
 The owner chose the conduct reporting address in [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md).
-The three unfamiliar-developer walkthroughs remain outstanding. No `v0.1.0` release has been
-created, no starter issues have been opened and no outreach has been sent. The sections below
-are the plan as written before publication.
+Later the same day `main` was protected with the six required checks, the five
+[starter issues](contributing/starter-issues.md) were opened as #12 through #16, and `v0.1.0`
+was tagged as a GitHub pre-release. The three unfamiliar-developer walkthroughs remain
+outstanding, so that release gate was not met before the pre-release. No outreach has been sent.
+The sections below are the plan as written before publication.
 
 Prepared November 13, 2026, from the [market comparison](../competitor-profiles/_summary.md). This is a proposed execution plan for the currently private repository.
 

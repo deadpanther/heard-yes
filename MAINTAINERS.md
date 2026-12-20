@@ -24,7 +24,7 @@ not separate maintained release lines.
 
 Release the reviewed source revision only after its checklist is complete. Keep developer
 preview claims separate from live-provider and clinical readiness. The application preview
-is currently unreleased; [CHANGELOG](CHANGELOG.md) describes the proposed scope.
+is published as the `v0.1.0` pre-release; [CHANGELOG](CHANGELOG.md) describes its scope and limits.
 
 ## Report problems
 
@@ -36,3 +36,6 @@ for monitoring the address and handling reports. The policy describes conflicts 
 
 No CODEOWNERS entries are assigned to people who have not accepted a maintenance role.
 Repository rules and required checks must be verified by an administrator on the plan in use.
+As of December 20, 2026, `main` refuses force pushes and deletion, keeps a linear history and
+requires the `backend`, `frontend`, `quickstart`, `release`, `postgres` and `containers` checks
+on PRs. The repository owner can bypass these rules.

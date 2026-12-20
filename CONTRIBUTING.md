@@ -54,8 +54,8 @@ python3 scripts/check_release.py
 Frontend agent instructions live in `frontend/AGENTS.md`. The installed Next.js documentation describes this repository's framework version.
 
 The [maintainer policy](MAINTAINERS.md) defines review ownership. The
-[starter-issue drafts](docs/contributing/starter-issues.md) are proposals until a maintainer
-confirms scope and review capacity. Follow the [code of conduct](CODE_OF_CONDUCT.md),
+[starter issues](docs/contributing/starter-issues.md) are open on GitHub; comment on one before
+you start so work is not duplicated. Follow the [code of conduct](CODE_OF_CONDUCT.md),
 including its private reporting route and conflict-of-interest procedure.
 
 ## Evaluate live conversations

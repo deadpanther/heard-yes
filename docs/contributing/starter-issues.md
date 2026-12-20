@@ -1,13 +1,16 @@
-# Starter issues ready for maintainer review
+# Starter issues
 
-These are issue drafts, not published or assigned work. The repository owner must confirm
-scope and a willing reviewer before labelling an issue as available. Suggested labels describe
-the work; they do not promise that a label or reviewer is configured on GitHub.
+These five issues are open on GitHub. Comment on an issue before starting so two people do not
+do the same work. The repository owner, @deadpanther, reviews all of them; no other reviewers
+are assigned and there is no guaranteed response time. The text below is the scope each issue
+was opened with. The GitHub issue is authoritative if they differ.
 
-## Draft 1: write a salon profile walkthrough
+## Write a salon profile walkthrough
 
-Suggested labels: `documentation`, `good first issue`. Reviewer role: profile maintainer,
-currently unassigned. Start at [business profiles](../business-profiles.md),
+Issue: [#12](https://github.com/deadpanther/open-front-desk/issues/12).
+
+Labels: `documentation`, `good first issue`.
+Start at [business profiles](../business-profiles.md),
 [`backend/app/profiles`](../../backend/app/profiles) and the salon case in
 [`test_demo_mode.py`](../../backend/tests/test_demo_mode.py).
 
@@ -21,10 +24,12 @@ Acceptance:
 - The existing salon behavior test runs and the guide links its evidence.
 - The guide appears in the documentation navigation.
 
-## Draft 2: document the installed connector example
+## Document the installed connector example
 
-Suggested labels: `documentation`, `sdk`, `good first issue`. Reviewer role: connector
-maintainer, currently unassigned. Start at the [SDK guide](../../backend/connector_sdk/README.md)
+Issue: [#13](https://github.com/deadpanther/open-front-desk/issues/13).
+
+Labels: `documentation`, `sdk`, `good first issue`.
+Start at the [SDK guide](../../backend/connector_sdk/README.md)
 and its [installable example](../../backend/connector_sdk/examples/checklist_preview).
 
 Create a newcomer walkthrough that installs the SDK and example in a fresh virtual environment,
@@ -37,10 +42,12 @@ Acceptance:
 - It distinguishes sandbox receipts, staff approval and actual delivery.
 - A reviewer can reproduce the commands in a disposable environment.
 
-## Draft 3: check keyboard access through an owner form
+## Check keyboard access through an owner form
 
-Suggested labels: `accessibility`, `frontend`. Reviewer role: frontend maintainer,
-currently unassigned. Start at [the disposable owner preview](../owner-workspace.md#check-the-actual-routed-pages)
+Issue: [#14](https://github.com/deadpanther/open-front-desk/issues/14).
+
+Labels: `accessibility`, `frontend`.
+Start at [the disposable owner preview](../owner-workspace.md#check-the-actual-routed-pages)
 and [`BookingSettings.tsx`](../../frontend/src/components/BookingSettings.tsx).
 
 Check one complete booking-settings edit using keyboard navigation, including validation errors
@@ -53,10 +60,12 @@ Acceptance:
 - Check focus order, labelled controls and error recovery.
 - Add a behavior check for a proven fix. Do not claim general accessibility compliance.
 
-## Draft 4: document a synthetic SQLite restore drill
+## Document a synthetic SQLite restore drill
 
-Suggested labels: `documentation`, `operations`. Reviewer role: deployment maintainer,
-currently unassigned. Start at [deployment](../deployment.md), [PostgreSQL separation](../postgres.md)
+Issue: [#15](https://github.com/deadpanther/open-front-desk/issues/15).
+
+Labels: `documentation`, `operations`.
+Start at [deployment](../deployment.md), [PostgreSQL separation](../postgres.md)
 and [operations](../operations.md).
 
 Turn the existing backup procedure into a worked local exercise that creates a fictional
@@ -69,10 +78,12 @@ Acceptance:
 - The guide distinguishes SQLite source backups from a PostgreSQL application-store backup.
 - No production backup, credentials or customer data enter the issue or test artifacts.
 
-## Draft 5: add a routed caller decline/expired-session browser check
+## Add a routed caller decline/expired-session browser check
 
-Suggested labels: `testing`, `frontend`. Reviewer role: frontend/core maintainer,
-currently unassigned. Start at [the keyless launcher](../quickstart.md),
+Issue: [#16](https://github.com/deadpanther/open-front-desk/issues/16).
+
+Labels: `testing`, `frontend`.
+Start at [the keyless launcher](../quickstart.md),
 [`scripts/dev.py`](../../scripts/dev.py) and [frontend tests](../../frontend/tests).
 
 Drive a browser against the actual demo proxy. Decline a prepared booking, then test the

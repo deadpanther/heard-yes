@@ -1,8 +1,8 @@
 # Make your first contribution
 
 Start with the [keyless quickstart](quickstart.md), then choose a focused change from the
-[starter-issue drafts](contributing/starter-issues.md). These drafts are not published issues
-and do not reserve work for anyone. Confirm scope with the repository maintainer before
+[starter issues](contributing/starter-issues.md). Comment on the GitHub issue before you start;
+an issue is not reserved until the maintainer replies. Confirm scope with the repository maintainer before
 starting a substantial feature. Read the [architecture walkthrough](architecture.md) first
 for changes to identity, confirmation, writes or recovery.
 

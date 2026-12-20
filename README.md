@@ -191,6 +191,6 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup and pull requests. Report vuln
 
 Review ownership and support boundaries are in [MAINTAINERS.md](MAINTAINERS.md).
 Community standards and private conduct reporting are in [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
-[Release notes](CHANGELOG.md) describe the unreleased developer preview.
+[Release notes](CHANGELOG.md) describe the `v0.1.0` developer preview.
 
 The [MIT license](LICENSE) allows use, modification, redistribution, and commercial reuse with its notice retained. Third-party packages, models, and hosted services retain their own licenses and terms. This independent project is not affiliated with or endorsed by an organization with a similar name.

@@ -11,7 +11,7 @@ Try the application with fictional records, understand the code and make a focus
 - [Try a scripted front-desk conversation](quickstart.md)
 - [Make your first contribution](contributor-workflow.md)
 - [How a front-desk request becomes a verified change](architecture.md)
-- [Starter issues ready for maintainer review](contributing/starter-issues.md)
+- [Starter issues](contributing/starter-issues.md)
 - [Record a fresh-checkout walkthrough](contributing/quickstart-feedback.md)
 - [Maintenance and review policy](../MAINTAINERS.md)
 - [Code of conduct](../CODE_OF_CONDUCT.md)
