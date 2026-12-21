@@ -1,10 +1,10 @@
-# Open Front Desk open-source launch plan
+# Heard Yes open-source launch plan
 
 ## December 20 publication checkpoint
 
 The owner published the source on December 20, 2026 as `deadpanther/open-front-desk`, from a
 reviewed single-commit export with no earlier Git history. Development before that date happened
-in a private repository, `deadpanther/open-front-desk-dev`. CI and PR links recorded under
+in a private repository, `deadpanther/heard-yes-dev`. CI and PR links recorded under
 `docs/implementation/` point there and are not publicly readable.
 
 The owner chose the conduct reporting address in [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md).
@@ -12,6 +12,12 @@ Later the same day `main` was protected with the six required checks, the five
 [starter issues](contributing/starter-issues.md) were opened as #12 through #16, and `v0.1.0`
 was tagged as a GitHub pre-release. The three unfamiliar-developer walkthroughs remain
 outstanding, so that release gate was not met before the pre-release. No outreach has been sent.
+
+A market check that evening found `joaquindegroote/openfrontdesk`, an unrelated MIT project with
+the same name and a similar description, released on November 2. The project was renamed to
+Heard Yes the same day, before any outreach, and tagged `v0.1.1`. The repository is now
+`deadpanther/heard-yes` and the private history is `deadpanther/heard-yes-dev`. The name was
+screened against GitHub, PyPI, npm and web search results; that is not a trademark search.
 The sections below are the plan as written before publication.
 
 Prepared November 13, 2026, from the [market comparison](../competitor-profiles/_summary.md). This is a proposed execution plan for the currently private repository.
@@ -49,7 +55,7 @@ Proposed description:
 
 > A self-hostable voice and chat front desk with verified booking, durable workflows, and staff review. Try it without a model key, then connect your own providers.
 
-The repository and product are named Open Front Desk (`deadpanther/open-front-desk`). The earlier repository name resembled a commercial vendor in the same market; this project is independent and is not affiliated with any vendor. Similar front-desk names already exist; this research does not establish naming rights or availability.
+The repository and product are named Heard Yes (`deadpanther/heard-yes`). Two earlier names were dropped: the first resembled a commercial vendor in the same market, and the second, Open Front Desk, matched an unrelated open-source project. This project is independent and is not affiliated with any vendor. This research does not establish naming rights or availability.
 
 Keep the core application, confirmation rules, staff permissions, connector contract, local deployment and synthetic test tooling usable under MIT. Do not make basic self-hosting depend on a paid control plane. Paid operation and integrations can be evaluated after people use the core.
 

@@ -1,13 +1,13 @@
-# Open Front Desk rename
+# Heard Yes rename
 
-The project is named Open Front Desk. The default fictional clinic is Meridian Health.
+The project is named Heard Yes. The default fictional clinic is Meridian Health.
 The other five business profiles retain their names.
 
 The rename covers the caller and staff interfaces, page metadata, spoken greetings,
 API title defaults, synthetic contact emails, clinic fixture, documentation, deployment
 smoke expectations, and source archive names. The ecosystem research no longer includes
 the former brand's commercial product. The archive is
-`dist/open-front-desk-source.tar.gz`, with files under `open-front-desk/`.
+`dist/heard-yes-source.tar.gz`, with files under `heard-yes/`.
 
 ## Verification
 
@@ -59,7 +59,7 @@ stored transcripts or audit records. Restart or rebuild deployed services to loa
 
 The stale source archive and checksum have been removed. The experimental live-QA launcher
 is preserved locally at `dist/browser-qa/browser_qa.py`, outside the public source bundle.
-SDK descriptive text uses Open Front Desk; its installed package and import names remain stable.
+SDK descriptive text uses Heard Yes; its installed package and import names remain stable.
 
 Real AI conversation tests remain blocked by exhausted credits on the unchanged OpenAI
 model. Live email remains blocked because no sending account is configured. The rename's
@@ -72,7 +72,7 @@ Claude Opus 5.5 found no blocking rename defects in the
 Root addressed the packaging, SDK prose, FHIR recovery instructions, and lint-report wording findings.
 
 The reviewer noted that "anything else" could mean a different name from the offered options.
-Root interpreted it as permission to choose a replacement and kept the announced Open Front Desk
+Root interpreted it as permission to choose a replacement and kept the announced Heard Yes
 name. No repository rename or public publication has been performed.
 
 The initial Ruff invocation from the repository root applied Ruff defaults to scripts without a

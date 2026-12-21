@@ -10,7 +10,7 @@ Developer voice platform for inbound/outbound calls and agent tooling.
 
 Hosting usage plus speech/model/voice/transport components; optional service packages.
 
-## Implication for Open Front Desk
+## Implication for Heard Yes
 
 Our contribution should be application controls and ready workflows, rather than merely a wrapper over a voice API.
 

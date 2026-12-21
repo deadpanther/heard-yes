@@ -10,7 +10,7 @@ Dental receptionist, patient communications and scheduling.
 
 Demo-led. No numeric tariff established from the reviewed homepage.
 
-## Implication for Open Front Desk
+## Implication for Heard Yes
 
 Evidence that a focused vertical can explain the value quickly. Do not infer their clinical or integration guarantees from the homepage.
 

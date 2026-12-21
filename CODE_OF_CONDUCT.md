@@ -1,6 +1,6 @@
 # Code of conduct
 
-This policy applies to participation in the Open Front Desk community. The repository owner
+This policy applies to participation in the Heard Yes community. The repository owner
 is accountable for its enforcement and for monitoring the private reporting address below.
 
 ## Participate respectfully

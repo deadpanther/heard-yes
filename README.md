@@ -1,12 +1,17 @@
-# Open Front Desk
+# Heard Yes
 
-A self-hostable voice and chat front desk for businesses that take appointments. Callers type or talk to find availability, book, move or cancel a visit, and ask for staff. MIT licensed, so you can run it, change it and build on it.
+An open-source front desk for businesses that take appointments, on the phone and in chat. It changes a booking only after it has read the change back and heard the caller's yes on the next turn. It then rereads the record before the assistant may say it worked. MIT licensed and self-hostable.
 
-The language model chooses which tool to use. Code owns every booking change: it reads the change back, waits for the caller's yes in a later turn, then rereads the result before the assistant may say it worked.
+- **One booking path for voice and chat.** Identity checks and pending changes carry over when a caller switches between typing and talking.
+- **Books against a record system.** An optional FHIR R4 adapter connects the same flow to an EHR through SMART Backend Services. Google Calendar is a staff-approved mirror, not a booking source.
+- **Staff stay in the loop.** A staff workspace handles callbacks, handover, approvals and recovery when an outcome is uncertain.
+- **No account needed to try it.** A keyless demo runs the whole booking flow with scripted replies.
+
+The language model chooses which tool to use. Code owns every booking change.
 
 Six starter profiles ship: clinic, salon, restaurant, bar, school and university. Restaurant and bar starters handle host reservation requests; school and university starters handle public visits and administrative appointments. See [supported scope and limits](docs/business-profiles.md).
 
-The default clinic, Meridian Health, is fictional. Local development uses synthetic records in SQLite. An optional FHIR R4 adapter connects the same scheduling flow to an EHR through SMART Backend Services.
+The default clinic, Meridian Health, is fictional. Local development uses synthetic records in SQLite. The FHIR adapter is covered by offline contract tests; no vendor EHR has been validated.
 
 ## What you need
 
@@ -179,6 +184,19 @@ The offline tests use synthetic fixtures and scripted providers. They make no li
 
 CI runs tests, release file checks, secret scanning, and container smoke tests. See [current validation and launch requirements](docs/production-readiness.md).
 
+## What the tests cover
+
+These are deterministic tests with scripted model output, run offline by `uv run pytest -q`.
+
+| What must not happen | Tests | Where |
+|---|---|---|
+| A booking change without a yes to a read-back the caller just heard | 31 | `test_consent_heard_turn.py`, `test_rebound_readback.py`, `test_review_consent.py` |
+| Acting for a caller who is not verified, or leaking who is on file | 19 | `test_review_identity.py`, `test_verification_handoff.py` |
+| The assistant saying a change worked when the record disagrees | 108 | `test_verifier.py`, `test_review_verifier.py`, `test_review_round2_verifier.py` |
+| A text message to someone who opted out | 13 | `test_sms_consent.py` |
+
+No results from live model conversations are published yet. `backend/evals/run_golden.py` runs 51 golden cases against a real model on your own provider account.
+
 ## Before using real patient data
 
 The included password-protected deployment is suitable for an operator-controlled installation and synthetic demonstrations. Real patient use requires stronger patient and staff authentication, authorization and audit design, tested staff notification, validated clinic rules, provider agreements, and live EHR and voice evaluation. A name and date of birth match is not strong patient authentication.
@@ -191,6 +209,6 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup and pull requests. Report vuln
 
 Review ownership and support boundaries are in [MAINTAINERS.md](MAINTAINERS.md).
 Community standards and private conduct reporting are in [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
-[Release notes](CHANGELOG.md) describe the `v0.1.0` developer preview.
+[Release notes](CHANGELOG.md) describe the developer preview releases.
 
-The [MIT license](LICENSE) allows use, modification, redistribution, and commercial reuse with its notice retained. Third-party packages, models, and hosted services retain their own licenses and terms. This independent project is not affiliated with or endorsed by an organization with a similar name.
+The [MIT license](LICENSE) allows use, modification, redistribution, and commercial reuse with its notice retained. Third-party packages, models, and hosted services retain their own licenses and terms. This independent project is not affiliated with or endorsed by an organization with a similar name. It was first published as Open Front Desk and renamed on December 20, 2026, because an unrelated project already uses that name.

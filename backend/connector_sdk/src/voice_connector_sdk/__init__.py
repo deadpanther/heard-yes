@@ -1,4 +1,4 @@
-"""Public v1 contract for reviewed Open Front Desk connector plugins.
+"""Public v1 contract for reviewed Heard Yes connector plugins.
 
 A plugin is trusted Python code that an operator installs and names in server configuration.
 Its manifest is a declaration for human review, not an operating-system or network sandbox.

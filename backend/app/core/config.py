@@ -13,7 +13,7 @@ class Settings(BaseSettings):
         # Compose can explicitly clear an inherited URL to select isolated SQLite storage.
         return None if value == '' else value
 
-    app_name: str = "Open Front Desk"
+    app_name: str = "Heard Yes"
     debug: bool = False
     deployment_mode: Literal["development", "production"] = "development"
     database_path: str = "data/ehr.db"
@@ -122,7 +122,7 @@ class Settings(BaseSettings):
                         "system/Location.rs system/Schedule.rs system/Slot.rs system/Appointment.crus")
     fhir_timeout_seconds: float = 10
     # Appointment.identifier.system for the APT numbers callers hear: a URI the clinic controls.
-    fhir_appointment_id_system: str = "https://open-front-desk.example/fhir/sid/appointment-id"
+    fhir_appointment_id_system: str = "https://heard-yes.example/fhir/sid/appointment-id"
     # Who keeps Slot.status in step with bookings. "server": the EHR does (vendor EHRs). "client": the
     # adapter claims a Slot (free -> busy with If-Match) before booking and frees it on cancel, for
     # generic FHIR stores such as HAPI that don't manage slots. See docs/ehr-integration.md.

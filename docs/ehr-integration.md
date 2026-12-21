@@ -115,7 +115,7 @@ These stay in the app DB, not the EHR: slot holds, sessions, patient memory and 
 
 ## Identifier namespace on upgrades
 
-The default demo appointment identifier namespace is `https://open-front-desk.example/fhir/sid/appointment-id`.
+The default demo appointment identifier namespace is `https://heard-yes.example/fhir/sid/appointment-id`.
 Existing FHIR deployments must keep `FHIR_APPOINTMENT_ID_SYSTEM` set to the exact URI already used
 for their appointments. Changing a display name does not migrate identifiers: changing this URI
 changes the EHR source binding and appointment lookup namespace. Production deployments must use

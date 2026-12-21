@@ -10,7 +10,7 @@ Specialty appointment booking, changes, refill/records routing and deterministic
 
 Demo-led. No numeric tariff on the reviewed inbound page.
 
-## Implication for Open Front Desk
+## Implication for Heard Yes
 
 Strong direct overlap. Learn specialty rules and operator exception handling; deterministic scheduling alone is not a unique claim for us.
 

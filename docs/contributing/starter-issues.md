@@ -7,7 +7,7 @@ was opened with. The GitHub issue is authoritative if they differ.
 
 ## Write a salon profile walkthrough
 
-Issue: [#12](https://github.com/deadpanther/open-front-desk/issues/12).
+Issue: [#12](https://github.com/deadpanther/heard-yes/issues/12).
 
 Labels: `documentation`, `good first issue`.
 Start at [business profiles](../business-profiles.md),
@@ -26,7 +26,7 @@ Acceptance:
 
 ## Document the installed connector example
 
-Issue: [#13](https://github.com/deadpanther/open-front-desk/issues/13).
+Issue: [#13](https://github.com/deadpanther/heard-yes/issues/13).
 
 Labels: `documentation`, `sdk`, `good first issue`.
 Start at the [SDK guide](../../backend/connector_sdk/README.md)
@@ -44,7 +44,7 @@ Acceptance:
 
 ## Check keyboard access through an owner form
 
-Issue: [#14](https://github.com/deadpanther/open-front-desk/issues/14).
+Issue: [#14](https://github.com/deadpanther/heard-yes/issues/14).
 
 Labels: `accessibility`, `frontend`.
 Start at [the disposable owner preview](../owner-workspace.md#check-the-actual-routed-pages)
@@ -62,7 +62,7 @@ Acceptance:
 
 ## Document a synthetic SQLite restore drill
 
-Issue: [#15](https://github.com/deadpanther/open-front-desk/issues/15).
+Issue: [#15](https://github.com/deadpanther/heard-yes/issues/15).
 
 Labels: `documentation`, `operations`.
 Start at [deployment](../deployment.md), [PostgreSQL separation](../postgres.md)
@@ -80,7 +80,7 @@ Acceptance:
 
 ## Add a routed caller decline/expired-session browser check
 
-Issue: [#16](https://github.com/deadpanther/open-front-desk/issues/16).
+Issue: [#16](https://github.com/deadpanther/heard-yes/issues/16).
 
 Labels: `testing`, `frontend`.
 Start at [the keyless launcher](../quickstart.md),

@@ -3,9 +3,9 @@
   "prepared_at": "2026-11-16T07:28:32.295519+00:00",
   "source_commit": "d7f39886f5d9de344bf119b3febfa4550eb8385c",
   "source_tree": "aada7f63ba65cca1f12676ee685b0edb4081e452",
-  "archive": "open-front-desk-source-d7f39886f5d9.tar.gz",
+  "archive": "heard-yes-source-d7f39886f5d9.tar.gz",
   "sha256": "4548b4c3602798a87737ef62f7cbc8305608915855ae4d3cb0eb4eb010b3bddb",
-  "checksums_file": "open-front-desk-source-d7f39886f5d9.tar.gz.sha256",
+  "checksums_file": "heard-yes-source-d7f39886f5d9.tar.gz.sha256",
   "source_file_count": 557,
   "working_tree_clean": true,
   "archive_matches_git_blob_contents_and_exec_bits": true,
@@ -32,8 +32,8 @@
   "hosted_ci": "retry refused before job steps; not green",
   "superseded_candidates_directory": "superseded/",
   "pull_requests": [
-    "https://github.com/deadpanther/open-front-desk-dev/pull/22",
-    "https://github.com/deadpanther/open-front-desk-dev/pull/23"
+    "https://github.com/deadpanther/heard-yes-dev/pull/22",
+    "https://github.com/deadpanther/heard-yes-dev/pull/23"
   ],
   "remaining_launch_gates": [
     "hosted checks on release revision",

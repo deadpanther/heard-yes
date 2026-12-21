@@ -10,7 +10,7 @@ Receptionist with chat, SMS, CRM and automations.
 
 $99 monthly, or $79/month billed annually; 200 voice minutes included.
 
-## Implication for Open Front Desk
+## Implication for Heard Yes
 
 A packaged alternative to maintaining our app. Self-hosting must earn its setup cost through control and extensibility.
 

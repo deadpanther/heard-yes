@@ -10,7 +10,7 @@ Managed voice agents with booking and human-transfer features.
 
 Published voice range $0.07–$0.31/minute; configuration affects cost.
 
-## Implication for Open Front Desk
+## Implication for Heard Yes
 
 Alternative infrastructure for integrators. Public examples or SDKs do not establish that the hosted runtime is an open-source application.
 

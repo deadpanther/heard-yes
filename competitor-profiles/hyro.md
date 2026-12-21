@@ -10,7 +10,7 @@ Multi-channel scheduling using provider rules and EHR availability.
 
 Demo-led. No numeric tariff on the reviewed scheduling page.
 
-## Implication for Open Front Desk
+## Implication for Heard Yes
 
 Strong direct overlap. Integration depth matters; this review does not establish equivalent vendor coverage in our FHIR adapter.
 

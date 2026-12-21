@@ -93,7 +93,7 @@ hash result does not establish absence of writes inside those excluded directori
 ## Hosted check retry
 
 The owner-release run was retried once. Attempt 2 of
-[run 43538582769](https://github.com/deadpanther/open-front-desk-dev/actions/runs/43538582769)
+[run 43538582769](https://github.com/deadpanther/heard-yes-dev/actions/runs/43538582769)
 had all five jobs refused before their first step. The annotation again reports recent
 payment failures or a spending limit. [Captured status](contributor-preview-evidence/hosted-ci-retry.json).
 This local run does not mark hosted checks green or waive required checks.
@@ -101,7 +101,7 @@ This local run does not mark hosted checks green or waive required checks.
 ## Prepared source candidate
 
 The active local candidate is frozen at `d7f39886f5d9de344bf119b3febfa4550eb8385c`.
-Its archive is `open-front-desk-source-d7f39886f5d9.tar.gz`, with SHA256
+Its archive is `heard-yes-source-d7f39886f5d9.tar.gz`, with SHA256
 `4548b4c3602798a87737ef62f7cbc8305608915855ae4d3cb0eb4eb010b3bddb`.
 [Candidate metadata](contributor-preview-evidence/release-candidate.json) and
 [extracted-source scan](contributor-preview-evidence/release-candidate-scan.txt) are preserved.

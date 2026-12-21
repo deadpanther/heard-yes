@@ -14,7 +14,7 @@ No live model, EHR, voice or delivery acceptance is claimed.
 ## Results
 
 These are local results. Hosted GitHub Actions did not execute: the initial
-[PR #22 run](https://github.com/deadpanther/open-front-desk-dev/actions/runs/43538188755)
+[PR #22 run](https://github.com/deadpanther/heard-yes-dev/actions/runs/43538188755)
 at `282294e` failed before any job step because GitHub reported recent payment
 failures or a spending limit. The API annotation is captured in
 [hosted CI evidence](owner-release-evidence/hosted-ci.json). Hosted CI is not green;

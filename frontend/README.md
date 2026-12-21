@@ -1,4 +1,4 @@
-# Open Front Desk – chat frontend
+# Heard Yes – chat frontend
 
 Next.js (App Router) text chat for the virtual front-desk assistant. It talks to the
 FastAPI app in `../backend`, which must be running on port 8000.

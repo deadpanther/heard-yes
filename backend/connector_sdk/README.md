@@ -1,4 +1,4 @@
-# Open Front Desk connector SDK
+# Heard Yes connector SDK
 
 `voice-connector-sdk` is the public contract for reviewed connector plugins. It contains:
 
@@ -6,7 +6,7 @@
 - the registration surface; and
 - offline conformance checks.
 
-The SDK does not depend on the Open Front Desk application. A plugin built on it must never import `app.*`.
+The SDK does not depend on the Heard Yes application. A plugin built on it must never import `app.*`.
 
 This SDK is not published to a package index. Install it from this repository's `backend/connector_sdk` directory.
 

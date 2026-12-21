@@ -44,7 +44,7 @@ export function WorkspaceShell({ page, children, onSignOut, onNavigate, admin = 
     onNavigate={navigate}
     brand={<Link href="/overview" prefetch={false} className="brand" onClick={(event) => navigate(event, "overview")} aria-label="Front desk workspace home">
       <span className="brand-mark"><Icon name={brand.clinical ? "plus" : "chat"} /></span>
-      <span>Open Front Desk<span className={`brand-subtitle${businessName ? " dashboard-business-name" : ""}`} title={businessName}>{businessName || "STAFF WORKSPACE"}</span></span>
+      <span>Heard Yes<span className={`brand-subtitle${businessName ? " dashboard-business-name" : ""}`} title={businessName}>{businessName || "STAFF WORKSPACE"}</span></span>
     </Link>}
     headerActions={<><Link className="dashboard-action-link" href="/client" prefetch={false} onClick={(event) => navigate(event, "caller")} aria-label="Try caller view">
       <Icon name="chat" /><span className="dashboard-preview-label">Try caller view</span><Icon name="arrow" />

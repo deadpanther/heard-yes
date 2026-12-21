@@ -33,13 +33,13 @@ Set up the supported business profiles and use the authenticated owner and staff
 Configure an operator-controlled installation and verify each external boundary separately.
 
 - [Deploy on a server](deployment.md)
-- [Runbook: Open Front Desk](runbook.md)
+- [Runbook: Heard Yes](runbook.md)
 - [Choose or add a voice provider](voice-providers.md)
 - [Run application storage on Postgres](postgres.md)
 - [Several businesses on one host](multi-business.md)
 - [EHR integration: SQLite mock and HL7 FHIR R4](ehr-integration.md)
 - [Google Calendar onboarding](google-calendar-onboarding.md)
-- [Open Front Desk connector SDK](../backend/connector_sdk/README.md)
+- [Heard Yes connector SDK](../backend/connector_sdk/README.md)
 - [Reviewed connector boundary](../backend/app/integrations/README.md)
 - [Offline business packs](offline-business-packs.md)
 
@@ -67,7 +67,7 @@ These documents contain proposals and historical observations. Their presence do
 - [Roadmap: from scheduling assistant to clinic workflow platform](agent-platform-roadmap.md)
 - [Healthcare agent ecosystem research](ecosystem-research.md)
 - [Obsidian UI component assessment](obsidian-ui-assessment.md)
-- [Open Front Desk open-source launch plan](open-source-launch-plan.md)
+- [Heard Yes open-source launch plan](open-source-launch-plan.md)
 
 ## Implementation records and design proposals
 

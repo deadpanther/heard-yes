@@ -80,6 +80,24 @@ They do not establish that competitors lack controls, that our controls are stro
 
 The launch story should be: discover an opening → read it back → get a later confirmation → commit and verify → request staff help when needed → resume durable state after restart. Show failed/uncertain outcomes as clearly as the happy path.
 
+## December 20 update
+
+A repeat search on December 20, 2026 found projects the November sample missed or that started since.
+Star counts and dates were read from GitHub that day. None was installed or run.
+
+| Repository | License | What it documents | Snapshot |
+|---|---|---|---|
+| [openfrontdesk](https://github.com/joaquindegroote/openfrontdesk) | MIT | Chat front desk; proposed changes pass rules and a model judge before the booking system; verified identity; staff inbox; published eval tables from simulated customers | Release v0.1.0 on Nov 2; 0 stars. Same name as this project's earlier name, which is why it was renamed |
+| [Linedesk](https://github.com/linedesk/linedesk) | MIT | Phone receptionist with calendar booking and transfers; self-host or its cloud | Created Nov 11; 49 stars, 67 forks; release v0.2.21 on Dec 6 |
+| [LobbyStack](https://github.com/lobbystack/lobbystack) | MIT | Now books through Google Calendar, Cal.com or Calendly and verifies callers before changes | 92 stars, 40 forks; pushed Dec 20 |
+| [ai-voice-receptionist](https://github.com/codeROCK-IZZY/ai-voice-receptionist) | MIT | Clinic phone agent; a change needs a read-back and a yes in the caller's next words | Created Nov 12; 0 stars |
+| [voice-receptionist](https://github.com/enxo7899/voice-receptionist) | MIT | Trades receptionist with rules in code and results on unseen calls | Created Nov 19; 0 stars |
+
+Reading: confirmation rules in code are now common in new projects, so they do not set this one
+apart alone. Calendar-native booking is standard among the projects with the most use, and this
+project still treats Google Calendar as a mirror. Several projects publish measured results from
+simulated calls on real models; this project publishes offline test counts only.
+
 ## What to do next
 
 Follow the [90-day launch plan](../docs/open-source-launch-plan.md), starting with a reproducible developer preview and a narrow contribution backlog. Publish source before claiming vendor integration or clinical readiness. Prioritize calendar-source booking, onboarding and reusable adapter tests over additional agent roles or new business profiles.

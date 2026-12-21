@@ -10,7 +10,7 @@ Multi-business receptionist, public-site knowledge, calendar booking and CRM-lit
 
 License endpoint: [Apache-2.0](https://github.com/Sainigurnoor511/frontdesk-ai/blob/main/LICENSE). Latest default-branch commit: 2026-10-13. Latest release returned: No latest release returned. Public source still needs hosting, configured providers and their associated costs.
 
-## Implication for Open Front Desk
+## Implication for Heard Yes
 
 Very similar broad scope. Win through usable extension contracts and observable failure/recovery behavior rather than broader wording.
 

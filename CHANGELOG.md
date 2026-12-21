@@ -1,8 +1,23 @@
 # Changelog
 
+## 0.1.1 developer preview (2026-12-20)
+
+The project is renamed from Open Front Desk to Heard Yes, and the repository moves to
+`deadpanther/heard-yes`. An unrelated project, `joaquindegroote/openfrontdesk`, already uses the
+earlier name for similar software. GitHub redirects the old repository address.
+
+### Changed
+
+- The application name, archive name and default `APP_NAME` are now Heard Yes. The default
+  `FHIR_APPOINTMENT_ID_SYSTEM` is now `https://heard-yes.example/fhir/sid/appointment-id`; set it
+  explicitly if you created appointments under the earlier default.
+- The README opens with what the project does and lists what the offline tests cover.
+- The market comparison has a December 20 update.
+
 ## 0.1.0 developer preview (2026-12-20)
 
-The first public developer preview, tagged `v0.1.0` and published as a GitHub pre-release.
+The first public developer preview, tagged `v0.1.0` and published as a GitHub pre-release
+under the name Open Front Desk.
 It is source only: no hosted service, container image or package is published. No live-provider
 acceptance is claimed, and the three unfamiliar-developer quickstart walkthroughs in the
 [launch plan](docs/open-source-launch-plan.md) have not been run. The independent connector SDK

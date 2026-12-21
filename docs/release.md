@@ -19,9 +19,9 @@ Install Gitleaks from its official distribution. Keep scanner reports private. D
 
 ```bash
 python3 scripts/export_source.py
-mkdir -p /tmp/open-front-desk-review
-tar -xzf dist/open-front-desk-source.tar.gz -C /tmp/open-front-desk-review
-gitleaks dir /tmp/open-front-desk-review/open-front-desk --redact=100
+mkdir -p /tmp/heard-yes-review
+tar -xzf dist/heard-yes-source.tar.gz -C /tmp/heard-yes-review
+gitleaks dir /tmp/heard-yes-review/heard-yes --redact=100
 ```
 
 The archive contains the license, application, lockfiles, tests, contributor documents, and deployment files. It excludes Git history and ignored local files. Use an empty review directory so unrelated files do not affect the scan.
@@ -29,7 +29,7 @@ The archive contains the license, application, lockfiles, tests, contributor doc
 For a local candidate, use a clean committed checkout and a separate output directory:
 
 ```sh
-python3 scripts/export_source.py --output dist/release-candidate/open-front-desk-source.tar.gz
+python3 scripts/export_source.py --output dist/release-candidate/heard-yes-source.tar.gz
 ```
 
 Keep the emitted checksum with the archive. Record the exact source commit, Git tree,

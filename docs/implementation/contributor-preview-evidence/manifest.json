@@ -116,7 +116,7 @@
   },
   "release_candidate": {
     "source_commit": "d7f39886f5d9de344bf119b3febfa4550eb8385c",
-    "archive": "open-front-desk-source-d7f39886f5d9.tar.gz",
+    "archive": "heard-yes-source-d7f39886f5d9.tar.gz",
     "sha256": "4548b4c3602798a87737ef62f7cbc8305608915855ae4d3cb0eb4eb010b3bddb",
     "publication_status": "unpublished local candidate",
     "later_audit_commit_is_documentation_only": true

@@ -10,7 +10,7 @@ Self-hosted receptionist, Google Calendar booking and changes, and human transfe
 
 License endpoint: [MIT](https://github.com/lobbystack/lobbystack/blob/main/LICENSE). Latest default-branch commit: 2026-11-13. Latest release returned: v1.0.0. Public source still needs hosting, configured providers and their associated costs.
 
-## Implication for Open Front Desk
+## Implication for Heard Yes
 
 Closest complete-app reference. Compare actual setup and calendar behavior before claiming a product gap.
 

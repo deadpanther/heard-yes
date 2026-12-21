@@ -10,7 +10,7 @@ White-label receptionist with vertical presets, a zero-key dashboard and a separ
 
 License endpoint: [MIT](https://github.com/opentoolsorg/voicedesk/blob/main/LICENSE). Latest default-branch commit: 2026-10-30. Latest release returned: No latest release returned. Public source still needs hosting, configured providers and their associated costs.
 
-## Implication for Open Front Desk
+## Implication for Heard Yes
 
 One-command/keyless onboarding is already a competitive baseline. A keyless dashboard does not mean free live calling.
 

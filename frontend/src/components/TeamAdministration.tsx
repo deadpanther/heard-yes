@@ -174,7 +174,7 @@ export function TeamAdministration({ ref, onSessionChange, embedded = false }: {
   const ready = access.kind === "ready" ? access : null;
   const blocked = busy || mustReload || issued !== null || confirmation !== null;
   return <section className="team-administration" aria-label="Team administration">
-    <header className="team-heading"><div><p className="team-eyebrow">Open Front Desk · Team access</p>
+    <header className="team-heading"><div><p className="team-eyebrow">Heard Yes · Team access</p>
       <h1 ref={title} tabIndex={-1}>The right access for each person.</h1><p>Manage individual staff access for this business.</p></div>
       {!embedded && access.kind !== "signed-out" && <button type="button" className="team-secondary" onClick={signOut}>Sign out</button>}</header>
     {error && <div className="team-alert team-warning" role="alert">{error}</div>}

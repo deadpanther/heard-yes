@@ -10,7 +10,7 @@ Self-hosted phone receptionist using OpenAI Realtime.
 
 License endpoint: [AGPL-3.0](https://github.com/kirklandsig/AIReceptionist/blob/main/LICENSE). Latest default-branch commit: 2026-09-16. Latest release returned: v0.2.0. Public source still needs hosting, configured providers and their associated costs.
 
-## Implication for Open Front Desk
+## Implication for Heard Yes
 
 Compare phone deployment and operations. Its documented upstream API changes illustrate ongoing provider maintenance costs.
 

@@ -10,7 +10,7 @@ LiveKit phone receptionist, Google Calendar booking, admin escalation and availa
 
 License endpoint: [AGPL-3.0](https://github.com/PrabhatMattoo/DeskRoute/blob/main/LICENSE). Latest default-branch commit: 2026-09-18. Latest release returned: No latest release returned. Public source still needs hosting, configured providers and their associated costs.
 
-## Implication for Open Front Desk
+## Implication for Heard Yes
 
 Direct architectural reference. Booking rechecks and staff escalation already appear in its documented design.
 

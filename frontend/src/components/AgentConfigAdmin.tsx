@@ -130,7 +130,7 @@ export function AgentConfigAdmin() {
   return <div className={`admin-page setup-page${ready ? " setup-page--ready" : ""}`}>
     <WorkspaceShell page="admin" businessName={ready?.view.configuration.workspace?.name} onNavigate={navigateWorkspace} onSignOut={access.kind !== "signed-out" ? requestSignOut : undefined}>
     <main className="admin-main setup-main" id="main-content">
-      <div className="admin-heading setup-heading"><div><p className="admin-eyebrow">Open Front Desk · Business setup</p>
+      <div className="admin-heading setup-heading"><div><p className="admin-eyebrow">Heard Yes · Business setup</p>
         <h1 ref={title} tabIndex={-1}>Set up your front desk.</h1><p>Choose what it does, add your business details and connect the right tools.</p></div>
         {ready && dirty ? <span className="setup-preview-note">Try your draft in Review & publish</span>
           : <Link href="/client" className="admin-client-link" onClick={navigateWorkspace} prefetch={false}>Open saved client <Icon name="arrow" /></Link>}
@@ -192,7 +192,7 @@ export function AgentConfigAdmin() {
           <section className="setup-context-note"><Icon name="mic" /><p><strong>Services are server-configured</strong><span>Presence checks do not verify model credits or external delivery. Set up missing credentials through your operator.</span></p></section>
         </aside>
       </div>}
-    </main><footer className="admin-footer">Open Front Desk · Business setup</footer>
+    </main><footer className="admin-footer">Heard Yes · Business setup</footer>
     {ready && planDomain && <WorkspacePlan domain={planDomain} token={ready.token} close={() => setPlanDomain(null)} />}
     {leave && <SetupDialog titleId="unsaved-setup-title" close={() => setLeave(null)}><h2 id="unsaved-setup-title">Keep your setup changes?</h2><p className="setup-lead">You have unpublished edits. Keep editing, or discard them before leaving this workspace.</p><div className="setup-dialog-actions"><button type="button" className="admin-secondary" onClick={() => setLeave(null)}>Keep editing</button><button type="button" className="admin-primary" onClick={discardAndLeave}>Discard and leave</button></div></SetupDialog>}
   </WorkspaceShell></div>;

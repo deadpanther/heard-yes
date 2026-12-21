@@ -10,7 +10,7 @@ Business answering with tools and appointment-related workflows.
 
 Starter $79/month for 100 unique customers, then customer-based overages.
 
-## Implication for Open Front Desk
+## Implication for Heard Yes
 
 Different billing units prevent a fair headline-price comparison. Learn onboarding and clear usage definitions.
 

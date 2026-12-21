@@ -134,7 +134,7 @@ Three unfamiliar-developer walkthroughs have not been performed. Subsequent
 lifecycle suite and caller/source-preservation journey. Hosted execution remains separate.
 The last owner-release
 Actions runs were refused before startup because GitHub reported an account billing or
-spending-limit block. [PR #23's initial run](https://github.com/deadpanther/open-front-desk-dev/actions/runs/43658633636)
+spending-limit block. [PR #23's initial run](https://github.com/deadpanther/heard-yes-dev/actions/runs/43658633636)
 was also refused before any of its six jobs executed. [The captured status](contributor-preview-evidence/hosted-ci.json)
 is not passing hosted or Linux evidence.
 

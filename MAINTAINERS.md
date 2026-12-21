@@ -24,7 +24,7 @@ not separate maintained release lines.
 
 Release the reviewed source revision only after its checklist is complete. Keep developer
 preview claims separate from live-provider and clinical readiness. The application preview
-is published as the `v0.1.0` pre-release; [CHANGELOG](CHANGELOG.md) describes its scope and limits.
+is published as pre-releases, most recently `v0.1.1`; [CHANGELOG](CHANGELOG.md) describes its scope and limits.
 
 ## Report problems
 

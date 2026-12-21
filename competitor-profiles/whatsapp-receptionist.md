@@ -10,7 +10,7 @@ WhatsApp text/voice notes, Google Calendar booking, escalation and multi-tenant 
 
 License endpoint: [MIT](https://github.com/Hiberius/whatsapp-receptionist/blob/main/LICENSE). Latest default-branch commit: 2026-09-08. Latest release returned: v0.2.1. Public source still needs hosting, configured providers and their associated costs.
 
-## Implication for Open Front Desk
+## Implication for Heard Yes
 
 Asynchronous messaging is a useful adjacent channel; no need to add it before our core workflow is reliable.
 
