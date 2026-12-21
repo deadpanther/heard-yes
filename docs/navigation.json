@@ -36,6 +36,7 @@
         {"path": "postgres.md"},
         {"path": "multi-business.md"},
         {"path": "ehr-integration.md"},
+        {"path": "connectors.md"},
         {"path": "google-calendar-onboarding.md"},
         {"path": "../backend/connector_sdk/README.md"},
         {"path": "../backend/app/integrations/README.md"},

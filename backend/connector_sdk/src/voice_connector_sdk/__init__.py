@@ -12,7 +12,7 @@ from typing import Annotated, Any, Literal, Protocol
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 API_VERSION = "1"
 SUPPORTED_API_VERSIONS = frozenset({API_VERSION})
 
@@ -31,6 +31,20 @@ _Label = Annotated[str, Field(min_length=1, max_length=100)]
 
 class ContractError(ValueError):
     """A plugin registration, input model or receipt breaks the public contract."""
+
+
+class ConnectorFailure(Exception):
+    """Raise from a handler when the action did not succeed. Added in SDK 1.1.
+
+    uncertain=False is the handler's claim that nothing reached the provider, or that the provider
+    refused the request outright. The host then marks the task failed, and staff may correct and
+    resend it. Anything else is uncertain: staff must reconcile before anyone retries. When in
+    doubt, leave uncertain at its default. The host shows its own fixed wording, never this text.
+    """
+
+    def __init__(self, *, uncertain: bool = True):
+        super().__init__("The connector action did not succeed.")
+        self.uncertain = uncertain is not False
 
 
 class ConnectorManifest(BaseModel):
@@ -142,6 +156,7 @@ def validate_receipt(manifest: ConnectorManifest, raw: object) -> ConnectorRecei
 
 __all__ = [
     "API_VERSION", "SUPPORTED_API_VERSIONS", "RESERVED_CONNECTOR_IDS", "RESERVED_ID_PREFIXES", "RESERVED_CAPABILITY_PREFIXES",
-    "CommunicationPayload", "ConnectorHandler", "ConnectorManifest", "ConnectorReceipt", "ConnectorRegistry",
+    "CommunicationPayload", "ConnectorFailure", "ConnectorHandler", "ConnectorManifest", "ConnectorReceipt",
+    "ConnectorRegistry",
     "ContractError", "Registration", "Short", "Text", "validate_receipt", "validate_registration", "__version__",
 ]

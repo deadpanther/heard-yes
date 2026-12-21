@@ -16,6 +16,7 @@ from app.voice import providers
 
 # Numbers that must be > 0 or >= 0. Read with getattr so a setting renamed elsewhere skips its
 # check instead of crashing startup.
+STAFF_ALERT_BUILTINS = ('sandbox.message', 'twilio.sms', 'smtp.email')
 _POSITIVE = ("hold_minutes", "max_verification_attempts", "session_cache_size", "session_idle_ttl_seconds",
              "memory_retention_days", "triage_timeout_seconds", "tts_timeout_seconds", "tts_sample_rate",
              "voice_idle_timeout_seconds", "barge_in_min_words", "phone_max_concurrent_calls", "phone_max_call_seconds", "max_request_body_bytes", "fhir_timeout_seconds", "integration_timeout_seconds")
@@ -109,6 +110,10 @@ def config_errors(s: Settings) -> list[str]:
         errors.append('AUTOMATION_ENABLED requires WORKFLOW_ENABLED and CLINIC_TIMEZONE.')
     if s.staff_alerts_enabled and (not s.automation_enabled or not s.staff_alert_recipient.strip()):
         errors.append('STAFF_ALERTS_ENABLED requires AUTOMATION_ENABLED and STAFF_ALERT_RECIPIENT.')
+    if s.staff_alerts_enabled and getattr(s, 'staff_alert_connector', 'sandbox.message') not in STAFF_ALERT_BUILTINS \
+            and not getattr(s, 'integration_plugin_modules', None):
+        errors.append('STAFF_ALERT_CONNECTOR must be sandbox.message, twilio.sms or smtp.email, or a connector from a '
+                      'package named in INTEGRATION_PLUGIN_MODULES.')
     if s.deployment_mode == "production" and demo_mode(s):
         errors.append("AGENT_MODEL=demo gives scripted replies without an AI model; it is refused in production.")
     if s.deployment_mode == "production":

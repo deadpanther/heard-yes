@@ -28,7 +28,7 @@ STAFF_ALERT_CONNECTOR=sandbox.message
 STAFF_ALERT_RECIPIENT=synthetic-staff-inbox
 ```
 
-Enabling this policy authorizes the fixed staff-alert template for that reviewed destination. For real delivery, choose `smtp.email` or `twilio.sms` and configure the provider separately. Confirm that the receiving staff agreed to operational alerts. The `automation:staff-alert` service principal records the configured policy hash in its approval event. It does not impersonate an individual staff reviewer.
+Enabling this policy authorizes the fixed staff-alert template for that reviewed destination. For real delivery, choose `smtp.email` or `twilio.sms` and configure the provider separately, or send alerts to Slack or your own endpoint with the [webhook connectors](connectors.md#send-staff-alerts-to-slack). Confirm that the receiving staff agreed to operational alerts. The `automation:staff-alert` service principal records the configured policy hash in its approval event. It does not impersonate an individual staff reviewer.
 
 Alerts contain only the ticket reference, urgency, and whether the callback is new or overdue. They omit patient details, the call reason, transcript, and session credential. Staff open the authenticated callback queue to see the case.
 

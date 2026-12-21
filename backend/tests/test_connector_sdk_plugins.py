@@ -10,7 +10,7 @@ import pytest
 from app.integrations import ConnectorError, IntegrationHub
 from app.workflows import models
 import voice_connector_sdk
-from voice_connector_sdk import API_VERSION, CommunicationPayload, ConnectorManifest
+from voice_connector_sdk import API_VERSION, CommunicationPayload, ConnectorFailure, ConnectorManifest
 
 EXAMPLE_PLUGIN = Path(__file__).resolve().parents[1] / "connector_sdk" / "examples" / "checklist_preview"
 
@@ -106,6 +106,28 @@ def test_external_malformed_receipt_or_crash_is_uncertain_and_sandbox_failure_is
     with pytest.raises(ConnectorError, match="invalid receipt") as failure:
         sandbox.dispatch("vendor.preview", payload(connector_id="vendor.preview"), "task-1")
     assert failure.value.uncertain is False
+
+
+def test_a_plugin_can_report_a_definite_refusal_without_choosing_the_wording():
+    def refused(data, key):
+        raise ConnectorFailure(uncertain=False)
+
+    def unknown(data, key):
+        raise ConnectorFailure()
+
+    with pytest.raises(ConnectorError, match="refused") as failure:
+        external(refused).dispatch("vendor.notify", payload(), "task-1")
+    assert failure.value.uncertain is False
+    with pytest.raises(ConnectorError, match="Review the task") as failure:
+        external(unknown).dispatch("vendor.notify", payload(), "task-1")
+    assert failure.value.uncertain is True
+    for truthy in ("no", 0, None):  # only an explicit False is a definite refusal
+        assert ConnectorFailure(uncertain=truthy).uncertain is True
+    sandbox = IntegrationHub(config())
+    sandbox.register(manifest(id="vendor.preview", sandbox=True), unknown, CommunicationPayload, configured=True)
+    with pytest.raises(ConnectorError) as failure:
+        sandbox.dispatch("vendor.preview", payload(connector_id="vendor.preview"), "task-1")
+    assert failure.value.uncertain is False  # a sandbox connector sends nothing, so nothing is uncertain
 
 
 def test_sample_plugin_imports_and_conforms_without_the_application(tmp_path):

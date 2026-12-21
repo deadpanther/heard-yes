@@ -41,6 +41,11 @@ Installed Python packages are trusted application code, not operating-system-san
 
 `IntegrationHub.close()` releases its owned HTTP client. Injected clients remain owned by their caller. Reuse a hub at app scope and close it after its workflow users stop.
 
+The first-party `webhook_connectors` package adds `slack.webhook` and `webhook.signed`. It is installed with the backend
+and stays off until `INTEGRATION_PLUGIN_MODULES` names it; see the [connectors guide](../../../docs/connectors.md).
+A plugin handler can raise the SDK's `ConnectorFailure(uncertain=False)` to report that nothing was sent. The hub then
+marks the task failed instead of uncertain, with its own fixed wording.
+
 A working local example is in `connector_sdk/examples/checklist_preview`. Install it, then set
 `INTEGRATION_PLUGIN_MODULES=["checklist_preview"]`. Its `sandbox.checklist` connector inherits the
 communication envelope and returns a validated local preview receipt. It performs no network calls.

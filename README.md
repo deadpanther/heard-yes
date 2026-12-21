@@ -115,6 +115,7 @@ Open `http://localhost:3100`. The development containers bind to loopback. For a
 - An opt-in [medication reconciliation workbench](docs/medication-workbench.md) binds clinician review to versioned medication and allergy evidence.
 - SQLite and FHIR adapters implement the same interface. Tests cover both.
 - A provider-free [pilot rehearsal](docs/pilot-rehearsal.md) checks booking, restart durability, approved reminders, authorization refusals, and staff acknowledgement through the real application.
+- [Connectors](docs/connectors.md) send staff-approved messages by email, text, Slack or a signed webhook, and mirror appointments to a calendar.
 - The [public connector SDK](backend/connector_sdk/README.md) provides a versioned installable package, an independent example plugin, and offline contract checks.
 - [Google Calendar setup](docs/google-calendar-onboarding.md) supports operator-provisioned refresh credentials and read-only diagnostics.
 

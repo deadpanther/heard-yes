@@ -4,7 +4,7 @@ import {
   WorkflowApiError, canAuthorClinical, canDecideTask, canExecuteTask, canReadChart,
   canReconcileTask, canReviseTask, createWorkflow, getClinicalChart, getPlatform,
   getWorkflow, listWorkflows, mutateWorkflow, parseChart, parseDetail, parsePacket,
-  parsePlatform, parseTask, prepareReviewPacket,
+  parsePlatform, parseTask, prepareReviewPacket, connectorChoices,
 } from "../src/lib/workflowApi.ts";
 
 afterEach(() => mock.restoreAll());
@@ -187,4 +187,12 @@ test("mismatched patient snapshots and task histories fail closed", async () => 
   await assert.rejects(getClinicalChart({ token: "t", patientId: "another-patient" }), (error) => error instanceof WorkflowApiError && error.kind === "failed");
   fetch.mock.mockImplementation(async () => Response.json({ ...task({ id: "another-task" }), events: [] }));
   await assert.rejects(getWorkflow({ token: "t", taskId: "expected-task" }), (error) => error instanceof WorkflowApiError && error.kind === "failed");
+});
+
+test("staff can choose installed plugin connectors but never the reserved clinical or MCP rows", () => {
+  const row = (id) => ({ id, name: id, description: "", configured: true, sandbox: false, operations: [], permissions: [], data_categories: [] });
+  const builtIns = ["sandbox.message", "smtp.email", "twilio.sms", "phone.call", "google.calendar", "microsoft.calendar"];
+  assert.deepEqual(connectorChoices([]), builtIns);
+  const catalog = ["webhook.signed", "twilio.sms", "clinical.erx", "mcp.unreviewed", "slack.webhook", "sandbox.message", "slack.webhook"].map(row);
+  assert.deepEqual(connectorChoices(catalog), [...builtIns, "slack.webhook", "webhook.signed"]);
 });

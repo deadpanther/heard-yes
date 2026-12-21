@@ -15,6 +15,14 @@ export interface StaffActor { id: string; clinic_id: string; role: StaffRole }
 export interface AgentCapability { id: string; name: string; description: string; capabilities: string[]; audience: string }
 export interface ConnectorCapability { id: string; name: string; description: string; operations: string[]; configured: boolean; sandbox: boolean; permissions: string[]; data_categories: string[] }
 export interface Platform { actor: StaffActor; agents: AgentCapability[]; connectors: ConnectorCapability[]; task_kinds: TaskKind[]; features: { medication_workbench: boolean; automation: boolean } }
+const BUILT_IN_CONNECTOR_CHOICES = ["sandbox.message", "smtp.email", "twilio.sms", "phone.call", "google.calendar", "microsoft.calendar"];
+/** Connector IDs staff can choose for a communication: the built-ins in a fixed order, then installed reviewed plugins.
+ * The reserved clinical and MCP rows describe unavailable capabilities and are never offered. */
+export function connectorChoices(connectors: ConnectorCapability[]): string[] {
+  const installed = connectors.map((connector) => connector.id)
+    .filter((id) => !BUILT_IN_CONNECTOR_CHOICES.includes(id) && !id.startsWith("clinical.") && !id.startsWith("mcp."));
+  return [...BUILT_IN_CONNECTOR_CHOICES, ...[...new Set(installed)].sort()];
+}
 export interface TaskApproval { actor_id: string; role: StaffRole; revision: number; content_hash: string; decided_at: string; note: string }
 export interface WorkflowTask {
   id: string; clinic_id: string; patient_id: string | null; kind: TaskKind; title: string;

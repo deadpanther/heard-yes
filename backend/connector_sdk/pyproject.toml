@@ -1,6 +1,6 @@
 [project]
 name = "voice-connector-sdk"
-version = "1.0.0"
+version = "1.1.0"
 description = "Public types and offline conformance checks for reviewed Heard Yes connector plugins"
 readme = "README.md"
 license = "MIT"

@@ -1,4 +1,5 @@
 """Drive durable reminder and alert behavior with a real SQLite EHR and scripted delivery."""
+import json
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from datetime import UTC, datetime, timedelta
@@ -391,3 +392,43 @@ def test_uncertain_job_close_endpoint_is_personal_and_never_resends(ops, db, mon
     response = client.post(path, headers=headers, json={'note': 'Verified the execution was never claimed.'})
     assert response.status_code == 200 and response.json()['status'] == 'closed'
     assert not ops[2].calls
+
+
+def test_staff_alerts_can_use_a_reviewed_plugin_connector_and_startup_refuses_a_bad_pairing(ops, db, monkeypatch):
+    from types import SimpleNamespace
+
+    import httpx
+    import webhook_connectors
+
+    from app.integrations import IntegrationHub
+
+    posts = []
+
+    def slack(request):
+        posts.append(request)
+        return httpx.Response(200, text='ok')
+
+    hub = IntegrationHub(SimpleNamespace(integration_timeout_seconds=2, integration_plugin_modules=[]))
+    url = 'https://hooks.slack.com/services/T00000000/B00000000/' + 'x' * 24
+    webhook_connectors.register_integrations(hub, environ={'SLACK_WEBHOOK_URL': url}, transport=httpx.MockTransport(slack))
+    assert hub.staff_alert_problem('slack.webhook', 'configured-webhook') is None
+    assert 'STAFF_ALERT_RECIPIENT' in hub.staff_alert_problem('slack.webhook', '#front-desk')
+    assert 'settings are missing' in hub.staff_alert_problem('webhook.signed', 'configured-webhook')
+    for other in ('google.calendar', 'phone.call', 'clinical.erx', 'vendor.unknown'):
+        assert 'STAFF_ALERT_CONNECTOR' in hub.staff_alert_problem(other, 'configured-webhook')
+    assert hub.staff_alert_problem('smtp.email', 'staff@example.test') is None
+
+    monkeypatch.setattr(settings, 'staff_alerts_enabled', True)
+    monkeypatch.setattr(settings, 'staff_alert_connector', 'slack.webhook')
+    monkeypatch.setattr(settings, 'staff_alert_recipient', 'configured-webhook')
+    workflows = WorkflowService(db, hub=hub, clock=lambda: ops[5][0])
+    automation = Automation(workflows, SqliteEhr(db))
+    ticket = HumanEscalationQueue(db).create_ticket(SessionState.new('private-caller-session'), 'Private medical reason', 'urgent')
+    with closing(connect(db)) as conn, conn:
+        conn.execute('UPDATE escalation_tickets SET created_at=?', (ops[5][0].replace(tzinfo=None).isoformat(),))
+    automation.run_due()
+    assert len(posts) == 1 and str(posts[0].url) == url
+    text = json.loads(posts[0].content)['text']
+    assert ticket['ticket_id'] in text and 'private' not in text.lower()
+    automation.run_due()
+    assert len(posts) == 1  # one alert per ticket stage, never resent

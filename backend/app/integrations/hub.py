@@ -23,8 +23,8 @@ from pydantic import BaseModel, ValidationError
 from app.core.config import settings
 from app.integrations.google_auth import CALENDAR_API, GoogleAuthError, GoogleTokenSource, auth_mode
 from voice_connector_sdk import (
-    RESERVED_CONNECTOR_IDS, CommunicationPayload, ConnectorHandler, ConnectorManifest, ConnectorReceipt, Registration,
-    validate_receipt, validate_registration,
+    RESERVED_CONNECTOR_IDS, CommunicationPayload, ConnectorFailure, ConnectorHandler, ConnectorManifest, ConnectorReceipt,
+    Registration, validate_receipt, validate_registration,
 )
 
 
@@ -132,6 +132,27 @@ class IntegrationHub:
             raise ValueError("Connector IDs cannot shadow builtins or reserved clinical/MCP capabilities.")
         self._extensions[manifest.id] = Registration(manifest, handler, input_model, configured is True)
 
+    def staff_alert_problem(self, connector_id: str, recipient: str) -> str | None:
+        """Why this connector cannot carry staff queue alerts, or None. Checked once at startup, without network.
+
+        Alerts go through a built-in message connector or a reviewed plugin whose input accepts the alert
+        envelope. Calendar mirrors, calls and the reserved clinical and MCP IDs are not alert channels.
+        """
+        if connector_id in ("sandbox.message", "twilio.sms", "smtp.email"):
+            return None
+        extension = self._extensions.get(connector_id)
+        if extension is None:
+            return ("STAFF_ALERT_CONNECTOR must be sandbox.message, twilio.sms or smtp.email, or a connector "
+                    "registered by a package in INTEGRATION_PLUGIN_MODULES.")
+        if not extension.configured:
+            return "STAFF_ALERT_CONNECTOR names a reviewed connector whose own settings are missing or invalid."
+        try:
+            extension.input_model.model_validate({"connector_id": connector_id, "recipient": recipient, "consent": True,
+                                                  "subject": "Clinic callback queue alert", "body": "Alert check"})
+        except ValidationError:
+            return "STAFF_ALERT_RECIPIENT is not a recipient that the STAFF_ALERT_CONNECTOR connector accepts."
+        return None
+
     def catalog(self) -> list[dict]:
         destinations = {"sandbox.message": [], "smtp.email": ["operator-configured STARTTLS SMTP server"],
                         "twilio.sms": ["https://api.twilio.com"],
@@ -225,6 +246,13 @@ class IntegrationHub:
                                        extension.handler(parsed.model_dump(mode="json"), idempotency_key))
         except ConnectorError:
             raise
+        except ConnectorFailure as failure:
+            if failure.uncertain is False:
+                # The plugin's own claim that nothing was sent. Its text is not shown or logged.
+                raise ConnectorError("The reviewed connector reports that the action was refused. "
+                                     "No external action is confirmed.") from None
+            raise ConnectorError("The reviewed connector failed or returned an invalid receipt. Review the task.",
+                                 uncertain=not extension.manifest.sandbox) from None
         except Exception:
             raise ConnectorError("The reviewed connector failed or returned an invalid receipt. Review the task.",
                                  uncertain=not extension.manifest.sandbox) from None
