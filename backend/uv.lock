@@ -2708,7 +2708,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "httpx", specifier = ">=0.27,<1" },
-    { name = "voice-connector-sdk", specifier = ">=1.1,<2" },
+    { name = "voice-connector-sdk", directory = "connector_sdk" },
 ]
 
 [[package]]

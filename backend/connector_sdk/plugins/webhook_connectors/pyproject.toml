@@ -13,3 +13,7 @@ build-backend = "uv_build"
 [tool.uv.build-backend]
 # Flat layout so `pytest` works from this directory, as in examples/checklist_preview.
 module-root = ""
+
+[tool.uv.sources]
+# The SDK is not on a package index. It is the local package two directories up.
+voice-connector-sdk = { path = "../.." }
