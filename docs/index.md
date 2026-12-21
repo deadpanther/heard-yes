@@ -38,6 +38,7 @@ Configure an operator-controlled installation and verify each external boundary 
 - [Run application storage on Postgres](postgres.md)
 - [Several businesses on one host](multi-business.md)
 - [EHR integration: SQLite mock and HL7 FHIR R4](ehr-integration.md)
+- [Connectors](connectors.md)
 - [Google Calendar onboarding](google-calendar-onboarding.md)
 - [Heard Yes connector SDK](../backend/connector_sdk/README.md)
 - [Reviewed connector boundary](../backend/app/integrations/README.md)

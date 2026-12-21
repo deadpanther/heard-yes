@@ -144,7 +144,8 @@ class Settings(BaseSettings):
     waitlist_offers_per_sweep: int = Field(50, ge=1, le=500)
     reminder_max_lateness_seconds: int = Field(3600, ge=1, le=86400)
     staff_alerts_enabled: bool = False
-    staff_alert_connector: Literal['sandbox.message', 'twilio.sms', 'smtp.email'] = 'sandbox.message'
+    # A built-in message connector, or one registered by a package in INTEGRATION_PLUGIN_MODULES.
+    staff_alert_connector: str = Field('sandbox.message', pattern=r'^[a-z][a-z0-9_.-]{0,99}$')
     staff_alert_recipient: str = Field('', max_length=200)
     # Optional staff JWT authentication. Membership is enrolled locally, never inferred from claims.
     staff_oidc_issuer: str | None = None

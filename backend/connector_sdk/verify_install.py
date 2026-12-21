@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Build the SDK and sample plugin, install both wheels into a fresh venv, and prove they import,
-conform and pass their tests with no access to the private `app` package.
+"""Build the SDK, the sample plugin and the first-party webhook connectors, install the wheels into a
+fresh venv, and prove they import and conform with no access to the private `app` package.
 
 Builds from uv's local cache (--offline). The install tries the cache first and falls back to the
 package index for the SDK's own dependencies: `uv sync --locked` downloads wheels without caching
@@ -16,16 +16,22 @@ from pathlib import Path
 
 SDK = Path(__file__).resolve().parent
 EXAMPLE = SDK / "examples" / "checklist_preview"
+WEBHOOKS = SDK / "plugins" / "webhook_connectors"
 
 CHECK = """
 import importlib.util, sys
-import voice_connector_sdk, checklist_preview
+import voice_connector_sdk, checklist_preview, webhook_connectors
+from voice_connector_sdk.testing import RecordingRegistry
 import test_checklist_preview as t
 t.test_registration_conforms_offline()
 t.test_local_preview_handler_returns_a_sandbox_receipt()
+registry = RecordingRegistry()
+webhook_connectors.register_integrations(registry, environ={})
+assert sorted(registry.connectors) == ["slack.webhook", "webhook.signed"]
+assert not any(row.configured for row in registry.connectors.values()), "webhook connectors must start unconfigured"
 assert importlib.util.find_spec("app") is None, "private application package is importable"
 assert not any(m == "app" or m.startswith("app.") for m in sys.modules)
-for module in (voice_connector_sdk, checklist_preview):
+for module in (voice_connector_sdk, checklist_preview, webhook_connectors):
     assert "site-packages" in module.__file__, module.__file__
 print("voice-connector-sdk", voice_connector_sdk.__version__, "API", voice_connector_sdk.API_VERSION,
       "imports and conforms without the application")
@@ -47,6 +53,7 @@ def main() -> int:
         work.mkdir()
         run("uv", "build", "--offline", "--out-dir", str(dist), str(SDK), cwd=root)
         run("uv", "build", "--offline", "--wheel", "--out-dir", str(dist), str(EXAMPLE), cwd=root)
+        run("uv", "build", "--offline", "--wheel", "--out-dir", str(dist), str(WEBHOOKS), cwd=root)
         wheels = wheel_names(dist)
         sdk_files = next(files for name, files in wheels.items() if name.startswith("voice_connector_sdk-"))
         assert "voice_connector_sdk/py.typed" in sdk_files, "py.typed missing from SDK wheel"
@@ -55,7 +62,7 @@ def main() -> int:
         run("uv", "venv", "--offline", "--python", f"{sys.version_info.major}.{sys.version_info.minor}", str(venv), cwd=root)
         python = venv / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
         install = ("uv", "pip", "install", "--python", str(python), "--find-links", str(dist),
-                   "voice-connector-sdk", "checklist-preview")
+                   "voice-connector-sdk", "checklist-preview", "webhook-connectors")
         if subprocess.run((*install, "--offline"), cwd=root, capture_output=True).returncode:
             print("Dependencies are not in the local cache; resolving them from the package index.")
             run(*install, cwd=root)

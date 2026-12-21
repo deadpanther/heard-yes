@@ -50,6 +50,7 @@ def register_integrations(registry: ConnectorRegistry) -> None:
 ```
 
 [`examples/checklist_preview`](examples/checklist_preview) contains a complete, installable version with tests.
+[`plugins/webhook_connectors`](plugins/webhook_connectors) is a first-party plugin that calls real services: Slack and a signed webhook. It shows configuration from the environment, a fake transport in tests and `ConnectorFailure`. The [connectors guide](../../docs/connectors.md) explains how to turn it on.
 
 ### Public v1 surface
 
@@ -60,6 +61,7 @@ def register_integrations(registry: ConnectorRegistry) -> None:
 | `CommunicationPayload` | The persisted, approved communication task envelope. Workflow plugins subclass it. |
 | `ConnectorReceipt` | The handler's result. Valid statuses are `sandboxed`, `accepted` and `delivered`. |
 | `ConnectorHandler` | `handler(validated_input_json: dict, idempotency_key: str) -> receipt mapping`. |
+| `ConnectorFailure` | Raised by a handler when the action did not succeed. `uncertain=False` says nothing was sent. Added in SDK 1.1. |
 | `ConnectorRegistry` | The `register(manifest, handler, input_model, *, configured=False)` protocol. |
 | `Registration` | A validated registration record. |
 | `validate_registration`, `validate_receipt`, `ContractError` | The contract checks that both the host and conformance use. |
@@ -96,7 +98,9 @@ The host calls the handler at most once per approved revision. The `idempotency_
 
 The host never retries a call. After the handler is called, these outcomes apply:
 
-- The handler raises, or returns a malformed receipt, from a `sandbox=False` connector. The task becomes `uncertain`, and staff must reconcile it before anyone retries.
+- The handler raises `ConnectorFailure(uncertain=False)`. This is the plugin's claim that nothing reached the provider, or that the provider refused the request outright. The task becomes `failed`, and staff may correct and resend it. Raise it only when you know: a connection that never opened, or a 4xx answer.
+- The handler raises anything else, or returns a malformed receipt, from a `sandbox=False` connector. The task becomes `uncertain`, and staff must reconcile it before anyone retries. `ConnectorFailure()` with no argument is the clear way to say this.
+- Staff never see a plugin's exception text. The host shows fixed wording, so a provider's response body cannot reach a transcript or a log through an error.
 - A sandbox connector returns anything other than `sandboxed`. The receipt is refused.
 - `accepted` means the provider took the request. It does not mean the recipient received it.
 
@@ -159,7 +163,8 @@ Startup fails if a configured module cannot be imported, has no `register_integr
 - Package versions use semantic versioning. Contract revisions use `API_VERSION`, which is currently `"1"`.
 - A host built on SDK 1.x accepts only the API versions in `SUPPORTED_API_VERSIONS`. Any other version is refused at startup.
 - Within 1.x, changes are additive or stricter only where the host already refused the input at dispatch. Field removal, renamed types and changed handler semantics require API version 2 and SDK 2.0.
-- Plugins should depend on `voice-connector-sdk>=1,<2`.
+- Plugins should depend on `voice-connector-sdk>=1,<2`. A plugin that raises `ConnectorFailure` needs `>=1.1,<2`.
+- SDK 1.1 added `ConnectorFailure`. Plugins written for 1.0 work unchanged.
 - The SDK depends only on `pydantic>=2.11,<3`. The backend lock pins the exact versions it is tested with.
 
 ## Migrating from `app.integrations.sdk`

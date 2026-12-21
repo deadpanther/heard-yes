@@ -101,3 +101,23 @@ def test_production_fhir_rejects_open_test_server_and_example_identifier():
     assert any("HTTPS" in e for e in errors)
     assert any("SMART" in e for e in errors)
     assert any("FHIR_APPOINTMENT_ID_SYSTEM" in e for e in errors)
+
+
+def test_staff_alert_connector_must_be_a_message_builtin_or_come_from_a_configured_plugin(startup):
+    startup.setattr(settings, "workflow_enabled", True)
+    startup.setattr(settings, "clinic_timezone", "UTC")
+    startup.setattr(settings, "automation_enabled", True)
+    startup.setattr(settings, "staff_alerts_enabled", True)
+    startup.setattr(settings, "staff_alert_recipient", "configured-webhook")
+    startup.setattr(settings, "integration_plugin_modules", [])
+    problem = "STAFF_ALERT_CONNECTOR must be"
+    for builtin in ("sandbox.message", "twilio.sms", "smtp.email"):
+        startup.setattr(settings, "staff_alert_connector", builtin)
+        assert not any(problem in error for error in config_errors(settings))
+    startup.setattr(settings, "staff_alert_connector", "slack.webhook")
+    assert any(problem in error for error in config_errors(settings))
+    startup.setattr(settings, "integration_plugin_modules", ["webhook_connectors"])
+    assert not any(problem in error for error in config_errors(settings))
+    startup.setattr(settings, "staff_alerts_enabled", False)
+    startup.setattr(settings, "integration_plugin_modules", [])
+    assert not any(problem in error for error in config_errors(settings))

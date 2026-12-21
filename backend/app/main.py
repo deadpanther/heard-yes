@@ -90,6 +90,10 @@ async def lifespan(application: FastAPI):
         from app.agent.configuration import AgentConfigStore
         hub = IntegrationHub(connector_policy=AgentConfigStore().blocked_connectors)
         application.state.integrations = hub
+        if settings.staff_alerts_enabled:
+            problem = hub.staff_alert_problem(settings.staff_alert_connector, settings.staff_alert_recipient)
+            if problem:
+                raise RuntimeError(problem)
         application.state.ehr = ehr
         from app.clinical.chart import reader_from_ehr
         application.state.workflows = WorkflowService(clinic_id=settings.clinic_id, hub=hub,

@@ -1,5 +1,26 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Two connectors in a first-party plugin package, `webhook_connectors`: `slack.webhook` posts an
+  approved message to a Slack channel, and `webhook.signed` posts it as a signed JSON event to an
+  operator's endpoint, following the Standard Webhooks signature scheme. Both are installed with
+  the backend and stay off until `INTEGRATION_PLUGIN_MODULES` names the package.
+- Staff queue alerts can use a plugin connector through `STAFF_ALERT_CONNECTOR`. Startup refuses a
+  connector that is missing, unconfigured or does not accept the configured recipient.
+- Connector SDK 1.1: a handler can raise `ConnectorFailure(uncertain=False)` to report that nothing
+  was sent, so the task is marked failed instead of uncertain. Plugins written for 1.0 work unchanged.
+- The staff workbench lists installed plugin connectors when staff create a message.
+- A [connectors guide](docs/connectors.md).
+
+### Limits
+
+The Slack connector was checked against a fake transport only, not a live workspace. Text and email
+providers other than the built-in ones cannot be added as plugins yet, because opt-out handling is
+tied to the built-in channels.
+
 ## 0.1.1 developer preview (2026-12-20)
 
 The project is renamed from Open Front Desk to Heard Yes, and the repository moves to

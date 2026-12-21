@@ -15,7 +15,7 @@ import {
   captureMedicationSnapshot, mutateWorkflow, prepareReviewPacket,
   type ClinicalChart, type ConnectorCapability, type JsonObject, type JsonValue,
   type MedicationSnapshot, type Platform, type ReviewPacket, type StaffRole, type TaskKind, type TaskStatus,
-  type WorkflowCommand, type WorkflowDetail, type WorkflowTask,
+  type WorkflowCommand, type WorkflowDetail, type WorkflowTask, connectorChoices,
 } from "@/lib/workflowApi";
 
 import { brand } from "@/lib/brand";
@@ -86,7 +86,6 @@ const FIELDS: Record<TaskKind, readonly Field[]> = {
     { key: "consent", label: "The patient agreed to texts about openings at the number on file", type: "checkbox" },
   ],
 };
-const CONNECTOR_IDS = ["sandbox.message", "smtp.email", "twilio.sms", "phone.call", "google.calendar", "microsoft.calendar"];
 
 function fieldValue(payload: JsonObject | undefined, field: Field): string {
   const value = payload?.[field.key];
@@ -138,7 +137,7 @@ function PayloadFields({ kind, role, connectors, initial, prefix, disabled }: { 
     if (field.type === "checkbox") return <label className="wb-checkbox" key={field.key} htmlFor={id}><input id={id} name={field.key} type="checkbox" defaultChecked={initial?.[field.key] === true} disabled={disabled} /><span>{field.label}</span></label>;
     return <label className={field.type === "textarea" || field.type === "lines" || field.type === "pairs" ? "wb-field wb-field-wide" : "wb-field"} key={field.key} htmlFor={id}>
       <span>{field.label}{field.required && <span aria-hidden="true"> *</span>}</span>
-      {field.type === "connector" ? <select id={id} name={field.key} defaultValue={fieldValue(initial, field)} disabled={disabled}>{CONNECTOR_IDS.map((connectorId) => {
+      {field.type === "connector" ? <select id={id} name={field.key} defaultValue={fieldValue(initial, field)} disabled={disabled}>{connectorChoices(connectors).map((connectorId) => {
         const connector = connectors.find((c) => c.id === connectorId);
         return <option key={connectorId} value={connectorId} disabled={!connector?.configured}>{connector?.name ?? connectorId}{!connector?.configured ? " — unavailable" : connector.sandbox ? " — sandbox only" : ""}</option>;
       })}</select> : field.type === "textarea" || field.type === "lines" || field.type === "pairs" ? <textarea id={id} name={field.key} rows={field.type === "textarea" ? 4 : 3} defaultValue={fieldValue(initial, field)} maxLength={field.type === "textarea" ? 4000 : 12_000} required={field.required} readOnly={disabled} /> : <input id={id} name={field.key} defaultValue={fieldValue(initial, field)} maxLength={200} required={field.required} readOnly={disabled} />}
