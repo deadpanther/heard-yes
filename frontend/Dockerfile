@@ -2,7 +2,7 @@
 #   docker build --build-arg BACKEND_URL=http://backend:8000 -t voice-agent-frontend .
 # LIVEKIT_PUBLIC_URL (CSP connect-src) is read by next.config.ts at build time and baked in: rebuild
 # to change it. BACKEND_URL (where the /api proxy forwards) is read at run time.
-FROM node:22-bookworm-slim@sha256:5ec23b7c622b00547753bc6ffd78085dd868a68aeb41c8e0a1418f033e13d96d AS build
+FROM node:22-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -14,7 +14,7 @@ ENV BACKEND_URL=$BACKEND_URL LIVEKIT_PUBLIC_URL=$LIVEKIT_PUBLIC_URL NEXT_PUBLIC_
     NEXT_OUTPUT=standalone NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 
-FROM node:22-bookworm-slim@sha256:5ec23b7c622b00547753bc6ffd78085dd868a68aeb41c8e0a1418f033e13d96d
+FROM node:22-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e
 WORKDIR /app
 ARG BACKEND_URL=http://backend:8000
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0 BACKEND_URL=$BACKEND_URL
