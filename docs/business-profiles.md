@@ -5,7 +5,7 @@ Each backend serves one business, chosen by `BUSINESS_PROFILE`. [The multi-busin
 | Profile | Business | Booking store | Callers verified by | Workflow roles |
 |---|---|---|---|---|
 | `clinic` (default) | Meridian Health, a multi-specialty clinic | SQLite mock or HL7 FHIR R4 | name and date of birth | all installed workflow roles, including refills, records and results |
-| `salon` | Lumen Salon, a hair and beauty salon (demo) | SQLite mock only | name and the 10-digit phone number on file | intake, messages, billing questions, salon knowledge |
+  | `salon` | Lumen Salon, a hair and beauty salon (demo) | SQLite mock only | name and the 10-digit phone number on file | intake, messages, billing questions, salon knowledge |
 | `restaurant` | Juniper Table | SQLite mock only | adult contact name and phone | reservation requests, private dining/event intake, messages, billing, public information, waitlist |
  `bar` | Lantern Social | SQLite mock only | adult contact name and phone | host reservation requests, event intake, messages, billing, venue information, waitlist |
 | `school` | Cedar Grove School | SQLite mock only | adult visitor name and phone | admissions visits, campus tours, family meetings, administrative requests |
