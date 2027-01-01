@@ -7,7 +7,7 @@ Each backend serves one business, chosen by `BUSINESS_PROFILE`. [The multi-busin
 | `clinic` (default) | Meridian Health, a multi-specialty clinic | SQLite mock or HL7 FHIR R4 | name and date of birth | all installed workflow roles, including refills, records and results |
 | `salon` | Lumen Salon, a hair and beauty salon (demo) | SQLite mock only | name and the 10-digit phone number on file | intake, messages, billing questions, salon knowledge |
 | `restaurant` | Juniper Table | SQLite mock only | adult contact name and phone | reservation requests, private dining/event intake, messages, billing, public information, waitlist |
-| `bar` | Lantern Social | SQLite mock only | adult contact name and phone | host reservation requests, event intake, messages, billing, venue information, waitlist |
+ `bar` | Lantern Social | SQLite mock only | adult contact name and phone | host reservation requests, event intake, messages, billing, venue information, waitlist |
 | `school` | Cedar Grove School | SQLite mock only | adult visitor name and phone | admissions visits, campus tours, family meetings, administrative requests |
 | `university` | Northbridge University | SQLite mock only | visitor name and phone | admissions advising, tours, student-services appointments, administrative requests |
 
@@ -119,3 +119,7 @@ Try "I'd like a balayage with Ana on Saturday. I'm Emma Wilson, 415 555 0142."
 - Without a provider title, the verifier recognizes providers by first or last name. A reply that addresses a client who shares a stylist's name ("Ana, you're booked with Marco") can be rejected wrongly. The code-written confirmation is then used, which is safe but less natural.
 - Internal staff role identifiers remain shared with the clinic. The workbench uses business branding and only offers the profile's allowed task kinds; new institution-specific staff permissions require a later authorization design.
 - Each runtime serves one business. The [stack generator](multi-business.md) provides separate processes, storage, credentials and hostname routing; a shared tenant-enrollment API and same-business active-active workers remain future work.
+
+
+
+For a step-by-step example, see the [salon profile walkthrough](salon-walkthrough.md).
